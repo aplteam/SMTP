@@ -13,6 +13,26 @@ Decisions made on 2026-11-25:
 
 Finding numbers (B2, S1, …) point to `Reviews/SMTP-Review-2026-11-25.md`.
 
+## Status on 2026-11-25
+
+The plan has been carried out, split over two versions:
+
+* 3.1.3 (released 2026-11-25): the fake SMTP server and the tests built on it, the optional live test, `SendEmailExample` with the caller's own credentials, servers without authentication (B5), the EHLO response in several parts, and the small bug fixes listed at the end of this plan.
+* 4.0.0 (dated 2026-11-26, not released yet): STARTTLS, the port following `Secure`, replies in any number of parts, certificate validation by default with combinable `TLSFlags`, `AllowPlainTextAuth`, and STARTTLS in the fake server.
+
+Where the result differs from the plan:
+
+* `SendEmailExample` changed its syntax in 3.1.3, not in 4.0.0: with the shared account gone it could not wait.
+* With `Secure` 0 the port defaults to 25 rather than keeping the old behaviour.
+* After STARTTLS some servers send an empty block before the reply to the next command; `Do` simply goes on reading.
+
+Still to do for 4.0.0:
+
+* The test on Linux.
+* Remove the beta suffix from the version, rebuild `SMTP_Help.html` and `Dist/`.
+
+Added after the live test through Postmark: the body is sent as quoted-printable, and the help page mentions that Postmark rebuilds every email (it turned an HTML attachment into the HTML body of the email).
+
 ## STARTTLS
 
 ### Interface
