@@ -1,8 +1,8 @@
 aplcore
 CONTINUE.dws
 conga.crash
-/.claude/
 /Dist/
+.claude/
 /packages/*
 !/packages/apl-dependencies.txt
 !/packages/apl-buildlist.json
