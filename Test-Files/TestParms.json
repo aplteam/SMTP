@@ -1,0 +1,5 @@
+{
+	Server: "smtp.postmarkapp.com", Port: 587, Secure: 2,
+	Userid: "secret", Password: "same-secret",
+	Domain: "your-domain.com", From: "some-name@your-domain.com", To: "john.doe@some-other-domain.com" 
+ }
