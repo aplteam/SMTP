@@ -4,7 +4,7 @@
 
 **Note:** `SMTP` releases are published as [Tatin](https://tatin.dev "Link to the principal Tatin Registry") packages, see there.
 
-You need an account with an SMTP server that offers SSL/TLS (usually on port 465) or an unencrypted connection. STARTTLS (usually port 587) is not supported yet. Earlier versions came with a shared Gmail account for trying things out; that account no longer exists.
+You need an account with an SMTP server that offers TLS from the first byte (usually port 465) or STARTTLS (usually port 587); an unencrypted connection is possible too, for a server in a network you trust. Earlier versions came with a shared Gmail account for trying things out; that account no longer exists.
 
 1. Load the package into the workspace with
 

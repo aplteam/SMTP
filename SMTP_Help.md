@@ -18,16 +18,18 @@ You need an account with an SMTP server (also called a mail submission server) t
 You need:
 
 * The host name of an SMTP server, for example `smtp.gmail.com`. That is a host name, not a URL.
-* A user ID and a password for that server. Many providers do not accept your normal password here but ask you to create an "app password" for it.
-* A server that offers either SSL/TLS from the first byte, usually on port 465, or an unencrypted connection, usually on port 25.
+* A user ID and a password for that server, unless it is a relay that does not ask for them. Many providers do not accept your normal password here but ask you to create an "app password" for it.
+* A server that offers TLS from the first byte (usually on port 465), STARTTLS (usually on port 587), or, in a network you trust, an unencrypted connection (usually on port 25).
 
-`SMTP` does not support STARTTLS yet, the mechanism that switches an unencrypted connection to an encrypted one, usually on port 587. Providers that offer nothing else, Postmark for example, cannot be used with this version.
-
-The package is declared for Windows only.
+The package runs on Windows and Linux.
 
 ### Where to get credentials
 
-Any provider that offers SMTP on port 465 works. Gmail is one: with 2-Step Verification switched on for a Google account, you can create an app password for it in the account's security settings, and use `smtp.gmail.com` on port 465 with the email address as `Userid` and the app password as `Password`. Google changes its user interface from time to time, so search Google's help for "app passwords" when the settings look different.
+Any provider that offers SMTP on port 465 or 587 works. Gmail is one: with 2-Step Verification switched on for a Google account, you can create an app password for it in the account's security settings, and use `smtp.gmail.com` with the email address as `Userid` and the app password as `Password`, either with `Secure` 1 (port 465) or with `Secure` 2 (port 587). Google changes its user interface from time to time, so search Google's help for "app passwords" when the settings look different.
+
+Services made for sending email from applications, Postmark for example, usually offer STARTTLS on port 587, so they need `Secure` 2.
+
+Postmark rebuilds every email it receives. Among other things it replaces the Message-ID, and an HTML file attached to a plain-text email may be shown as the body of the email.
 
 Whatever account you use: **do not put its password into a file that is under version control**, and do not hard-code it into code you distribute. Anybody who finds it can send email in your name, and the provider is likely to block the account.
 
@@ -62,7 +64,7 @@ Steps to send an email:
 
 1. Create an instance of the `ConnectionParameters` class.
 
-2. Set at least `Server`, `Userid` and `Password`, and `Port` and `Secure` if the defaults (465 and 1) are not right for your server.
+2. Set at least `Server`, plus `Userid` and `Password` if the server wants you to log on. Set `Secure` if the default, TLS from the first byte, is not right for your server; `Port` follows `Secure` unless you set it yourself.
 
 3. Create an instance of the `Connection` class by providing the instance of the `ConnectionParameters` class.
 
@@ -112,6 +114,10 @@ Notes:
 
 * Lines in the body that start with a dot are sent with an extra dot, as SMTP requires; the receiving server removes it again. You don't need to do anything about it.
 
+* Every email gets a "Message-ID" header with the domain of the sender's address.
+
+* The server's certificate is validated, see `TLSFlags`.
+
 ### The result of `Send`
 
 `Connection.Send` returns a vector of three items: `(rc msg log)`.
@@ -121,7 +127,7 @@ Notes:
 | rc  | Meaning
 |-----|---------
 | 0   | The server accepted the email.
-| ¯1  | Nothing was sent: a parameter is missing or invalid, an address is not valid, an attachment could not be read, no connection to the server could be established, or the server offers neither AUTH LOGIN nor AUTH PLAIN.
+| ¯1  | Nothing was sent: a parameter is missing or invalid, an address is not valid, an attachment could not be read, no connection to the server could be established (the server's certificate could not be validated, for example), the server does not offer STARTTLS although `Secure` is 2, or the server offers neither AUTH LOGIN nor AUTH PLAIN.
 | 1   | The server refused something. A code of 555 means that `SMTP` itself ran into a problem during the dialogue with the server, for example a timeout.
 
 `msg` is empty for success. Otherwise it says what went wrong; for `rc=1` it is the server's answer, starting with the three-digit SMTP code.
@@ -140,26 +146,31 @@ Host name or IP address of the SMTP server, for example `smtp.gmail.com`.
 
 #### Password
 
-The password for `Userid`. Required when `Secure` is 1. It may contain any Unicode character; it is sent as UTF-8.
+The password for `Userid`. It may contain any Unicode character; it is sent as UTF-8.
 
-With `Secure` 0 and no password, `SMTP` does not authenticate at all. That is what a relay in an internal network usually expects.
+Without a password `SMTP` does not authenticate at all. That is what a relay in an internal network usually expects.
+
+With `Secure` 0 the password would travel unencrypted (base64-encoded only), so `SMTP` refuses that unless `AllowPlainTextAuth` is 1.
 
 #### Userid
 
-The user ID for logging on to the server, often an email address. Required when `Secure` is 1. An empty `MailParameters.From` defaults to `Userid`.
+The user ID for logging on to the server, often an email address. Required when a password is set. An empty `MailParameters.From` defaults to `Userid`.
 
 #### Secure
 
-| Value | Meaning
-|-------|---------
-| 1     | SSL/TLS from the first byte (default)
-| 0     | Not encrypted
+| Value | Meaning                                  | Usual port
+|-------|------------------------------------------|-----------
+| 0     | Not encrypted                            | 25
+| 1     | TLS from the first byte (default)        | 465
+| 2     | STARTTLS: TLS after an unencrypted start | 587
 
-With 0 the password is sent without encryption (base64-encoded only), so use 0 only for a server in a network you trust.
+With 2, a server that does not offer STARTTLS is an error: `SMTP` never falls back to an unencrypted connection, because anybody able to remove the STARTTLS line from the server's response would then get the password.
+
+Use 0 only for a server in a network you trust; see also `AllowPlainTextAuth`.
 
 #### Port
 
-Defaults to 465, the usual port for SSL/TLS. An unencrypted server usually listens on port 25.
+As long as it is not set, it follows `Secure`: 25 for 0, 465 for 1 and 587 for 2.
 
 #### Domain
 
@@ -167,11 +178,11 @@ The client's domain, sent to the server with the `EHLO` command. As long as it i
 
 #### Org
 
-Optional: the content of the "Organization" header. Any Unicode character is fine.
+Optional: the content of the "Organization" header. Any Unicode character is fine. `MailParameters.Org` overrides it for a single email.
 
 #### ReplyTo
 
-Optional: the content of the "Reply-To" header: an email address, optionally with a display name, as described for `MailParameters`.
+Optional: the content of the "Reply-To" header: an email address, optionally with a display name, as described for `MailParameters`. `MailParameters.ReplyTo` overrides it for a single email.
 
 #### XMailer
 
@@ -179,11 +190,28 @@ The content of the "X-Mailer" header. Defaults to "APLTeam SMTP Client" followed
 
 #### TLSFlags
 
-Certificate validation flags for Conga, see the Conga User Guide, Appendix C. The default is 32: accept the server certificate without validating it. The connection is then encrypted, but nothing makes sure that the other end really is the server you asked for, so anybody able to intercept the connection could read the password.
+Certificate validation flags for Conga, see the Conga User Guide, Appendix C. The flags may be added together.
+
+The default is 0: the server certificate is validated fully. It must be issued by a certificate authority the machine trusts, be valid at the moment, and be issued for the host name in `Server`. On Windows, Conga uses the certificate store of the operating system for that.
+
+| Flag | Accepts a certificate even if
+|------|-------------------------------
+| 1    | its issuer is unknown, for example a self-signed one or one issued by an internal certificate authority
+| 2    | it was signed by a certificate that is not a certificate authority
+| 4    | it is not valid yet
+| 8    | it has expired
+| 16   | it was issued for another host name, for example when `Server` is an IP address
+| 32   | anything: the certificate is not checked at all
+
+With 32 the connection is still encrypted, but nothing makes sure that the other end really is the server you asked for, so anybody able to intercept the connection could read the password. For a server in your own network with a certificate from an internal certificate authority, 1 is usually enough.
+
+#### AllowPlainTextAuth
+
+0 (default) or 1. With `Secure` 0 a password is sent only when this is 1, because it travels unencrypted then.
 
 #### PerformChecks
 
-A method that returns an empty vector when all required properties are set, and a message listing what is missing otherwise.
+A method that returns an empty vector when the parameters are complete and consistent, and a message saying what is wrong otherwise.
 
 ### The "MailParameters" class
 
@@ -207,6 +235,14 @@ A simple text vector holding one or more email addresses. Multiple addresses mus
 
 A simple text vector holding an email address. If it is left empty it defaults to `Userid` of the `ConnectionParameters` instance. That is a good idea in most cases, because many servers accept only their own addresses as sender, and others are likely to put your mail into the spam folder.
 
+#### Org
+
+Optional: the content of the "Organization" header for this email. Overrides `ConnectionParameters.Org` when not empty.
+
+#### ReplyTo
+
+Optional: the content of the "Reply-To" header for this email. Overrides `ConnectionParameters.ReplyTo` when not empty.
+
 #### Subject
 
 A simple text vector. Any Unicode character is fine: pass ordinary characters, not UTF-8 bytes, which would be encoded twice.
@@ -215,7 +251,7 @@ A simple text vector. Any Unicode character is fine: pass ordinary characters, n
 
 Either a simple text vector or a vector of simple text vectors (lines). As with `Subject`, any Unicode character is fine. The body is sent as UTF-8.
 
-A body that contains `<html` in its first line is sent as HTML, otherwise as plain text.
+A body is sent as HTML when its first line that is not empty contains `<html` or starts with `<!DOCTYPE html`, ignoring case; otherwise it is sent as plain text.
 
 #### Attachments
 
