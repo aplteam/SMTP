@@ -7,8 +7,8 @@
  parms←∆NewMail'Created by SMTP''s ',⊃⎕SI
  (rc msg log text)←∆Send parms
  →T.PassesIf 0=rc
- →T.PassesIf(⊂'MAIL FROM: <tester@aplteam.test>')∊∆SERVER.Commands
- →T.PassesIf(⊂'RCPT TO: <john.doe@example.com>')∊∆SERVER.Commands
+ →T.PassesIf(⊂'MAIL FROM:<tester@aplteam.test>')∊∆SERVER.Commands
+ →T.PassesIf(⊂'RCPT TO:<john.doe@example.com>')∊∆SERVER.Commands
  →T.PassesIf(⊂'LOGIN' 'tester@aplteam.test' 'secret')∊∆SERVER.Logons
  →T.PassesIf parms.Subject≡text ∆Header'Subject'
  →T.PassesIf'<john.doe@example.com>'≡text ∆Header'To'

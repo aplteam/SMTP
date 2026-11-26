@@ -25,7 +25,8 @@
  →T.PassesIf'Łukasz Nowak'≡∆DecodeWords(-≢addr)↓from
  →T.PassesIf'Łukasz Nowak'≡∆DecodeWords{⍵↑⍨¯1+⍵⍳'<'}text ∆Header'Reply-To'
  →T.PassesIf'Ωμέγα'≡∆DecodeWords{⍵↑⍨¯1+⍵⍳'<'}text ∆Header'To'
- →T.PassesIf∧/parms.Body∊{'UTF-8'⎕UCS ⎕UCS ⍵}¨SMTP.Message.SplitLines text
+ →T.PassesIf∧/parms.Body∊SMTP.Message.SplitLines ∆DecodeQP text
+ →T.PassesIf∧/127≥⎕UCS text
 
  R←T._OK
 ⍝Done

@@ -1,0 +1,17 @@
+ R←Test_Compose_11(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;parms;rc;msg;text
+⍝ HTML is recognised after blank lines and a DOCTYPE; a body that merely mentions <html> later is plain text
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←∆NewMail'HTML'
+ parms.Body←'' '   ' '<!DOCTYPE html>' '<html><body>Hi</body></html>'
+ (rc msg text)←∆Compose parms
+ →T.PassesIf 0=rc
+ →T.PassesIf∨/'Content-Type: text/html; charset="UTF-8"'⍷text
+ parms.Body←'Hello' 'This is how you start: <html>'
+ (rc msg text)←∆Compose parms
+ →T.PassesIf∨/'Content-Type: text/plain; charset="UTF-8"'⍷text
+
+ R←T._OK
+⍝Done

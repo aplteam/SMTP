@@ -1,0 +1,18 @@
+ R←Test_Compose_12(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;cp;parms;rc;msg;text
+⍝ Attachments have no charset; ".jpg" and ".7z" have the right MIME types
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ →T.PassesIf'image/jpeg'≡SMTP.Attachment.GetMimeType'.jpg'
+ →T.PassesIf'image/jpeg'≡SMTP.Attachment.GetMimeType'JPG'
+ →T.PassesIf'application/x-7z-compressed'≡SMTP.Attachment.GetMimeType'.7z'
+ parms←∆NewMail'Attachment'
+ parms.AddAttachment'./Test-Files/sample.txt'
+ (rc msg text)←∆Compose parms
+ →T.PassesIf 0=rc
+ →T.PassesIf 0=+/'charset="US-ASCII"'⍷text
+ →T.PassesIf∨/'Content-Type: text/plain; name="sample.txt"'⍷text
+
+ R←T._OK
+⍝Done

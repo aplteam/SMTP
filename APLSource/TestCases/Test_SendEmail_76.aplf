@@ -1,0 +1,18 @@
+ R←Test_SendEmail_76(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;class;rc;msg;log;text
+⍝ Conga cannot be initialised: `Send` reports it instead of crashing
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ ∆SERVER.Defaults
+ class←SMTP.Connection
+ class.LDRC←''
+ class.CongaRef←'#.NoSuchNamespace'
+ (rc msg log text)←∆Send ∆NewMail'Created by SMTP''s ',⊃⎕SI
+ class.LDRC←''
+ class.CongaRef←''
+ →T.PassesIf ¯1=rc
+ →T.PassesIf'CongaRef (#.NoSuchNamespace) does not point to a valid instance of Conga'≡msg
+
+ R←T._OK
+⍝Done

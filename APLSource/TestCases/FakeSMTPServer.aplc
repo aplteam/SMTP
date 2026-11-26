@@ -1,10 +1,13 @@
 :Class FakeSMTPServer
 ⍝ A minimal SMTP server for the test cases. It runs in a thread of the test workspace, listens on
 ⍝ 127.0.0.1 only, and records everything it receives, so no email ever leaves the machine.
-⍝ It understands EHLO, HELO, AUTH LOGIN, AUTH PLAIN, MAIL FROM, RCPT TO, DATA, NOOP, RSET and QUIT.
+⍝ It understands EHLO, HELO, STARTTLS, AUTH LOGIN, AUTH PLAIN, MAIL FROM, RCPT TO, DATA, NOOP, RSET and QUIT.
 ⍝ It accepts any sender and any recipient, but authentication only for `Userid` and `Password`.
-⍝ `Greeting`, `SplitEHLO`, `Ignore`, `Refuse` and `DropAll` let test cases provoke what real servers do now and then;
-⍝ `Defaults` restores the settings.
+⍝ With `TLS` set to 1 before `Start` it talks TLS from the first byte. Its certificate is the one for "localhost"
+⍝ in Dyalog's TestCertificates folder, issued by Dyalog's test CA, so a client must accept an unknown issuer and,
+⍝ as it connects to 127.0.0.1, a host name that does not match: Conga's TLS flags 1+16.
+⍝ `Greeting`, `SplitEHLO`, `SplitReplies`, `DataDelay`, `Ignore`, `Refuse`, `OfferSTARTTLS`, `AuthAfterTLSOnly` and
+⍝ `DropAll` let test cases provoke what real servers do now and then; `Defaults` restores the settings.
 ⍝ Usage:
 ⍝ ```
 ⍝ server←⎕NEW FakeSMTPServer
@@ -26,6 +29,12 @@
     :Field Public SplitEHLO←0                 ⍝ 1: send the EHLO response in two parts, with a short delay in between
     :Field Public Ignore←''                   ⍝ Commands (first four characters, lowercase) the server does not answer
     :Field Public Refuse←''                   ⍝ Addresses (lowercase) that RCPT TO is refused for with 550
+    :Field Public TLS←0                       ⍝ 1: TLS from the first byte; must be set before `Start`
+    :Field Public OfferSTARTTLS←0             ⍝ 1: offer STARTTLS on an unencrypted connection
+    :Field Public AuthAfterTLSOnly←0          ⍝ 1: offer AUTH only on an encrypted connection, as Gmail does
+    :Field Public SplitReplies←0              ⍝ 1: send every reply in two parts, split in the middle of a line
+    :Field Public DataDelay←0                 ⍝ Seconds before the reply to the end of a message
+    :Field _cert←''
     :Field _conga←''
     :Field _srv←''
     :Field _tid←¯1
@@ -49,6 +58,10 @@
       SplitEHLO←0
       Ignore←''
       Refuse←''
+      OfferSTARTTLS←0
+      AuthAfterTLSOnly←0
+      SplitReplies←0
+      DataDelay←0
     ∇
 
     ∇ DropAll;name
@@ -64,13 +77,18 @@
       Stop
     ∇
 
-    ∇ {r}←Start congaRef;rc;port
+    ∇ {r}←Start congaRef;rc;port;secure
     ⍝ Starts the server on the first free port in the range 52525-52544 and returns that port.
     ⍝ `congaRef` is a reference to a copy of the Conga namespace (not DRC).
       :Access Public
       _conga←congaRef.Init'FakeSMTPServer'
+      _cert←LoadCertificate
+      secure←⍬
+      :If TLS
+          secure←('X509'_cert)('SSLValidation' 0)
+      :EndIf
       :For port :In 52524+⍳20
-          :If 0=⊃rc←_conga.Srv'' '127.0.0.1'port'Text' 1000000
+          :If 0=⊃rc←_conga.Srv('' '127.0.0.1'port'Text' 1000000,secure)
               _srv←2⊃rc
               Port←port
               :Leave
@@ -80,6 +98,16 @@
       _stop←0
       _tid←Loop&0
       r←Port
+    ∇
+
+    ∇ r←LoadCertificate;folder
+    ⍝ Returns the test certificate for "localhost" that Dyalog ships, together with its private key
+      :If 0∊⍴_conga.X509Cert.LDRC
+          _conga.X509Cert.LDRC←_conga
+      :EndIf
+      folder←(2 ⎕NQ'.' 'GetEnvironment' 'DYALOG'),'/TestCertificates/server/'
+      r←⊃_conga.X509Cert.ReadCertFromFile folder,'localhost-cert.pem'
+      r.KeyOrigin←'DER'(folder,'localhost-key.pem')
     ∇
 
     ∇ Stop
@@ -111,8 +139,11 @@
           (rc obj evt data)←4↑_conga.Wait _srv 200
           :If 0=rc
               :Select evt
-              :Case 'Connect'
-                  obj Reply Greeting
+              :Case 'Connect'                       ⍝ Conga reports it again after STARTTLS: no second greeting
+                  :If ~(⊂obj)∊_names
+                      {}StateOf obj
+                      obj Reply Greeting
+                  :EndIf
               :CaseList 'Block' 'BlockLast'
                   obj Receive data
               :EndSelect
@@ -138,6 +169,7 @@
       :Else
           r←⎕NS''
           r.(buffer mode data user)←'' 'cmd' '' ''
+          r.tls←TLS
           _names,←⊂obj
           _states,←r
       :EndIf
@@ -151,6 +183,7 @@
               Messages,←⊂state.data
               state.data←''
               state.mode←'cmd'
+              ⎕DL DataDelay
               obj Reply'250 2.0.0 OK: queued'
           :Else
               state.data,←line,CRLF
@@ -174,11 +207,19 @@
           :Select ⎕C 4↑line
           :Case 'ehlo'
               :If SplitEHLO
-                  obj Reply⊃EHLOResponse
+                  obj Reply⊃EHLOResponse state
                   ⎕DL 0.5
-                  obj Reply⊃{⍺,CRLF,⍵}/1↓EHLOResponse
+                  obj Reply⊃{⍺,CRLF,⍵}/1↓EHLOResponse state
               :Else
-                  obj Reply⊃{⍺,CRLF,⍵}/EHLOResponse
+                  obj Reply⊃{⍺,CRLF,⍵}/EHLOResponse state
+              :EndIf
+          :Case 'star'
+              :If OfferSTARTTLS∧~state.tls
+                  obj Reply'220 2.0.0 Ready to start TLS'
+                  {}_conga.SetProp obj'StartTLS'(_cert.AsArg,⊂('SSLValidation' 0))
+                  state.tls←1
+              :Else
+                  obj Reply'502 5.5.1 STARTTLS not offered'
               :EndIf
           :Case 'helo'
               obj Reply'250 fake.smtp.test'
@@ -219,10 +260,14 @@
       :EndSelect
     ∇
 
-    ∇ r←EHLOResponse
-    ⍝ Returns the lines of the response to EHLO
+    ∇ r←EHLOResponse state
+    ⍝ Returns the lines of the response to EHLO on the connection whose state is `state`
       r←⊂'250-fake.smtp.test'
+      :If OfferSTARTTLS∧~state.tls
+          r,←⊂'250-STARTTLS'
+      :EndIf
       :If 0<≢AuthMethods
+      :AndIf state.tls∨~AuthAfterTLSOnly
           r,←⊂'250-AUTH ',AuthMethods
       :EndIf
       r,←⊂'250 8BITMIME'
@@ -249,8 +294,15 @@
       :EndIf
     ∇
 
-    ∇ obj Reply text
-      {}_conga.Send obj(text,CRLF)
+    ∇ obj Reply text;half
+      :If SplitReplies
+          half←⌈0.5×≢text
+          {}_conga.Send obj(half↑text)
+          ⎕DL 0.2
+          {}_conga.Send obj((half↓text),CRLF)
+      :Else
+          {}_conga.Send obj(text,CRLF)
+      :EndIf
     ∇
 
     ∇ r←CRLF

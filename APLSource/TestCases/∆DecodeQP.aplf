@@ -1,0 +1,7 @@
+ r←∆DecodeQP text
+⍝ Undoes quoted-printable (RFC 2045, 6.7) in `text`, a simple character vector, and decodes the UTF-8 bytes.
+⍝ Removes the soft line breaks and turns every "=" followed by two hex digits into its byte, wherever it is.
+⍝ That is good enough for test cases: headers and base64 parts are left as they are.
+ r←'=\r\n'⎕R''⍠('Mode' 'D')⊢text
+ r←'=[0-9A-F]{2}'⎕R{⎕UCS 16⊥¯1+'0123456789ABCDEF'⍳1↓⍵.Match}⍠('Mode' 'D')⊢r
+ r←'UTF-8'⎕UCS ⎕UCS r

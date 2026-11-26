@@ -4,5 +4,6 @@
  r.Server←'127.0.0.1'
  r.Port←∆SERVER.Port
  r.Secure←0
+ r.AllowPlainTextAuth←1      ⍝ The fake server talks plain text unless asked for TLS
  r.Userid←∆SERVER.Userid
  r.Password←∆SERVER.Password

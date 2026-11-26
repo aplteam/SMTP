@@ -1,0 +1,19 @@
+ R←Test_SendEmail_75(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;parms;rc;msg;log;text;start
+⍝ Every reply arrives in two parts, split in the middle of a line; and the end of the message is accepted
+⍝ only after 8 seconds, longer than any other reply may take. This test takes about 12 seconds.
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ ∆SERVER.Defaults
+ ∆SERVER.SplitReplies←1
+ ∆SERVER.DataDelay←8
+ parms←∆NewMail'Created by SMTP''s ',⊃⎕SI
+ (rc msg log text)←∆Send parms
+ ∆SERVER.Defaults
+ →T.PassesIf 0=rc
+ →T.PassesIf'250 2.0.0 OK: queued'≡msg
+ →T.PassesIf 1=≢∆SERVER.Messages
+
+ R←T._OK
+⍝Done

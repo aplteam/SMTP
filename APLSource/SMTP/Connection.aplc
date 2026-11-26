@@ -63,11 +63,11 @@
       :Access public
       msg←'SMTP server has not been connected'
       →0↓⍨rc←Clt≢''
-      :Trap 0 ⍝ handle any Conga error, LDRC not defined, etc
-          r←LDRC.Describe Clt
-      :Else
-          →0⊣(rc msg)←0 'Conga could not query client'
-      :EndTrap
+      :If ''≡LDRC
+          (rc msg)←0 'Conga is not initialised'
+          :Return
+      :EndIf
+      r←LDRC.Describe Clt
       :If 0=⊃r ⍝ good Conga return code?
           :Select state←⎕C 2⊃3↑2⊃r
           :Case 'client'
@@ -95,7 +95,7 @@
 
     ∇ unmake;base
       :Implements destructor
-      :Trap 0
+      :Trap 0    ⍝ A destructor must not fail, whatever state the connection is in
           {}Logoff
           :If 0∊≢⎕INSTANCES base←⊃⊃⎕CLASS ⎕THIS
               base.LDRC←''
@@ -119,9 +119,6 @@
       :If 0<≢msg←mailParms.PerformChecks ⍬
           :Return
       :EndIf
-      :If 0=≢mailParms.From
-          mailParms.From←_connectionParms.Userid
-      :EndIf
       message←NewMessage _connectionParms mailParms
       (rc msg text)←message.Compose mailParms
       →Exit if 0≠rc
@@ -132,15 +129,15 @@
           (rc msg)←Session
       :EndIf
       →Exit if 0≠rc
-      (rc msg)←Do'MAIL FROM: ',message.(normalizeAddr extractAddr From)
+      (rc msg)←Do'MAIL FROM:',message.(normalizeAddr extractAddr From)
       →Err if 0≠rc
       :For rec :In message.(normalizeAddr∘extractAddr¨Recipients)
-          (rc msg)←logIt Do'RCPT TO: ',rec
+          (rc msg)←logIt Do'RCPT TO:',rec
           →Err if 0≠rc
       :EndFor
       (rc msg)←Do'DATA'
       →Err if 0≠rc
-      (rc msg)←Do(message.DotStuff text),CRLF,'.'
+      (rc msg)←DataTimeout Do(message.DotStuff text),CRLF,'.'   ⍝ Accepting a large message may take a while
       →Exit if 0=rc
      Err:
       {}logIt Do'RSET'
@@ -158,58 +155,76 @@
       (rc msg)←Ping
     ∇
 
-    ∇ (rc msg)←Connect;r;uid;cert
+    ∇ (rc msg)←Connect;r;cert;secure
       :Access public
+    ⍝ Connects to the server, reads its greeting and introduces itself with EHLO.
+    ⍝ With `Secure` 2 the connection is then upgraded with STARTTLS.
       (rc msg)←¯1 ''
       ForgetConnection                ⍝ A connection that still exists is replaced, and a new one needs a logon
-      _connectionParms.Secure←0⌈_connectionParms.Secure
-     
-      :If 0∊⍴LDRC
-      :OrIf {0::1 ⋄ 0≠⊃LDRC.Describe'.'}''
-          (rc msg)←Init CongaRootName
+      :If ~CongaIsUsable
+          →Exit if 0≠⊃(rc msg)←Init CongaRootName
+          (rc msg)←¯1 ''
       :EndIf
-     
+      secure←_connectionParms.Secure
+      :If 0<secure
+      :AndIf 0∊⍴LDRC.X509Cert.LDRC
+          LDRC.X509Cert.LDRC←LDRC
+      :EndIf
       cert←⍬
-      :If _connectionParms.Secure
-          :If 0∊⍴LDRC.X509Cert.LDRC ⋄ LDRC.X509Cert.LDRC←LDRC ⋄ :EndIf
+      :If 1=secure
           cert←('X509'(⎕NEW LDRC.X509Cert))('SSLValidation'_connectionParms.TLSFlags)
       :EndIf
-     
-     
       :Select ⊃r←LDRC.Clt(''_connectionParms.Server _connectionParms.Port'text' 2000000,cert)
       :Case 0
           _clt←2⊃r                   ⍝ Conga client name
-          :If 0=⊃(rc msg)←Do''       ⍝ retrieve the server response
-              (rc msg)←EHLO _connectionParms.Domain ⍝ log on user domain
+          :If 0=⊃(rc msg)←Do''       ⍝ the server's greeting
+              (rc msg)←EHLO _connectionParms.Domain
               _EHLOResponse←msg
-          :Else
+              :If 0=rc
+              :AndIf 2=secure
+                  (rc msg)←StartTLS
+              :EndIf
+          :EndIf
+          :If 0≠rc
               ForgetConnection
           :EndIf
-      :Case 100 ⍝ timeout
+      :Case 100
           msg←'Conga timeout on connect'
-      :Else ⍝ some Conga error occured
-          _clt←''
+      :Else
           msg←'Conga error: ',,⍕LDRC.Error⊃r
       :EndSelect
      Exit:
     ∇
 
-    ∇ (rc msg)←EHLO domain;m
-      :Access public
-    ⍝ Some SMTP servers (Gmail in particular) send the response to EHLO in several parts.
-    ⍝ The last line of the response starts with "250 ", all others with "250-".
-      :If 0=⊃(rc msg)←Do'EHLO ',domain
-          :While '250 '≢4↑⊃⊢/msg splitOn CRLF
-              :If 0≠⊃(rc m)←Do''
-                  msg←m
-                  :Leave
-              :EndIf
-              msg,←CRLF,m
-          :EndWhile
+    ∇ (rc msg)←StartTLS;lines;cert;tls
+    ⍝ Upgrades the connection with STARTTLS (RFC 3207) and sends EHLO again.
+    ⍝ A server that does not offer STARTTLS is an error: falling back to an unencrypted connection would
+    ⍝ hand the password to anybody able to remove the STARTTLS line from the server's response.
+      lines←(~_EHLOResponse∊CRLF)⊆_EHLOResponse
+      :If ~(⊂'STARTTLS')∊{1 ⎕C(4↓⍵)~' '}¨lines
+          (rc msg)←¯1 'The server does not offer STARTTLS'
+          :Return
       :EndIf
+      :If 0≠⊃(rc msg)←Do'STARTTLS'
+          :Return
+      :EndIf
+      cert←⎕NEW LDRC.X509Cert
+      :If 0≠tls←⊃LDRC.SetProp _clt'StartTLS'(cert.AsArg,('SSLValidation'_connectionParms.TLSFlags)('Address'_connectionParms.Server))
+          (rc msg)←¯1('STARTTLS failed: ',,⍕LDRC.Error tls)
+          :Return
+      :EndIf
+      (rc msg)←EHLO _connectionParms.Domain   ⍝ RFC 3207: forget everything the server said before the upgrade
+      _EHLOResponse←msg
     ∇
 
-    ∇ (rc msg)←Logon;email;rc;dom;elho;auth
+    ∇ (rc msg)←EHLO domain
+      :Access public
+    ⍝ Introduces the client to the server. The response lists the extensions the server supports, one per line;
+    ⍝ `Do` collects all its lines, however many parts the server sends it in.
+      (rc msg)←Do'EHLO ',domain
+    ∇
+
+    ∇ (rc msg)←Logon;elho;auth
       :Access public
     ⍝ Log on to an SMTP mail server with AUTH LOGIN or AUTH PLAIN, whichever the server offers.
     ⍝ Without a password there is no authentication at all, as for a relay in an internal network.
@@ -266,6 +281,28 @@
       (rc msg)←Do'RSET'
     ∇
 
+    ∇ r←IsCompleteReply buffer;line
+    ⍝ Returns 1 when `buffer` holds a complete SMTP reply: it ends with CRLF, and its last line starts with
+    ⍝ a three-digit code followed by a blank or by nothing. In a multi-line reply all other lines have a
+    ⍝ hyphen after the code (RFC 5321, 4.2.1).
+      r←0
+      :If CRLF≡¯2↑buffer
+          line←⊃⌽(¯2↓buffer)splitOn CRLF
+          r←(∧/(3↑line)∊⎕D)∧' '=4⊃4↑line
+      :EndIf
+    ∇
+
+    ∇ r←ReplyTimeout
+    ⍝ Seconds `Do` waits for a reply
+      r←6
+    ∇
+
+    ∇ r←DataTimeout
+    ⍝ Seconds `Send` waits for the reply to the end of the message: a server may scan a large message
+    ⍝ before accepting it (RFC 5321, 4.5.3.2.6, suggests 10 minutes)
+      r←120
+    ∇
+
     ∇ ForgetConnection
     ⍝ Closes the Conga client, if there is one, and forgets about it and about the logon
       :If 0<≢_clt
@@ -276,13 +313,16 @@
       _EHLOResponse←''
     ∇
 
-    ∇ r←Do cmd;cnt;rc;c
+    ∇ r←{timeout}Do cmd;rc;c;buffer;waited
     ⍝ Send a command to an smtp server and retrieve answer
-    ⍝ cmd: smtp command, or mail body, or empty vector
-    ⍝      If cmd is an empty vector, the function returns a pending answer
-    ⍝      from the server
-    ⍝ r    [1]=0 if OK (response was a 2XX) or 1 if error
+    ⍝ cmd:     smtp command, or mail body, or empty vector
+    ⍝          If cmd is an empty vector, the function returns a pending answer
+    ⍝          from the server
+    ⍝ timeout: seconds to wait for the answer; defaults to `ReplyTimeout`
+    ⍝ r    [1]=0 if OK (response was a 2XX or 3XX) or 1 if error
     ⍝      [2]=status message starting with a 3-digit status number
+    ⍝ The answer may arrive in several parts; they are collected until the last line of the reply has arrived:
+    ⍝ a three-digit code followed by a blank, or by nothing (RFC 5321, 4.2.1).
     ⍝
     ⍝ Valid commands are:
     ⍝ Name Parameter      Description & return codes (S=success, E=error)
@@ -342,8 +382,9 @@
     ⍝ 553 Requested action not taken: mailbox name not allowed (typo?)
     ⍝ 555 Only used by this program to indicate a special error condition
       :Access public
-    ⍝ After a Conga error, a timeout, or when the server has closed the connection, the connection
-    ⍝ is forgotten, so that the next `Send` connects and logs on again.
+      :If 0=⎕NC'timeout'
+          timeout←ReplyTimeout
+      :EndIf
       :If ⊃c←Connected                   ⍝ if we're connected
           :If ~empty cmd
               :If 0≠⊃rc←LDRC.Send Clt(cmd,CRLF)
@@ -352,26 +393,32 @@
                   →Exit
               :EndIf
           :EndIf
-          cnt←0
-     Try:
-          rc←LDRC.Wait Clt 2000             ⍝ wait up to 2 seconds
-          :Select ⊃rc
-          :Case 0
-              :If (⊂3⊃rc)∊'Block' 'BlockLast'
-                  r←¯2↓4⊃rc                 ⍝ grab the data
-              :Else                         ⍝ "Closed" or "Error"
-                  r←'555 The server has closed the connection'
+          buffer←''
+          waited←0
+          :Repeat
+              rc←LDRC.Wait Clt 1000
+              :Select ⊃rc
+              :Case 0
+                  :If (⊂3⊃rc)∊'Block' 'BlockLast'
+                      buffer,←4⊃rc           ⍝ May be empty, for example right after STARTTLS
+                  :Else                      ⍝ "Closed" or "Error"
+                      r←'555 The server has closed the connection'
+                      ForgetConnection
+                      →Exit
+                  :EndIf
+              :Case 100                      ⍝ Nothing arrived within a second
+                  :If timeout≤waited←waited+1
+                      r←'555 Conga timeout'
+                      ForgetConnection
+                      →Exit
+                  :EndIf
+              :Else
+                  r←'555 Conga error: ',,⍕2↑rc
                   ForgetConnection
-              :EndIf
-          :Case 100                         ⍝ timeout, try up to 3 times
-              cnt+←1
-              →Try if 3>cnt
-              r←'555 Conga timeout'
-              ForgetConnection
-          :Else
-              r←'555 Conga error: ',,⍕2↑rc
-              ForgetConnection
-          :EndSelect
+                  →Exit
+              :EndSelect
+          :Until IsCompleteReply buffer
+          r←¯2↓buffer
       :Else                              ⍝ if the socket does not exist
           r←'555 SMTP server not connected - ',2⊃c
       :EndIf
@@ -380,11 +427,12 @@
     ∇
 
     :Section Conga
-    ∇ (rc msg)←Init rootname;ref;root;nc;class;dyalog;n;ns;congaCopied
+    ∇ (rc msg)←Init rootname;ref;root;nc;class;dyalog;n;ns;congaCopied;qdmx
+    ⍝ Finds or copies Conga and initialises it. `rc` is 0 for success and ¯1 otherwise.
       (rc msg)←¯1 ''
       ⍝↓↓↓ Check is LDRC exists (VALUE ERROR (6) if not), and is LDRC initialized? (NONCE ERROR (16) if not)
       :Hold 'SMTPInit'
-          :If {6 16 999::1 ⋄ ''≡LDRC:1 ⋄ 0⊣LDRC.Describe'.'}''
+          :If ~CongaIsUsable
               LDRC←''
               :If 9=#.⎕NC'Conga'
                   {#.Conga.X509Cert.LDRC←''}⍬ ⍝ if #.Conga exists, reset X509Cert.LDRC reference
@@ -408,14 +456,14 @@
                           msg←(⍕root),'.',(∊ref),' does not point to a valid instance of Conga'
                           →Exit
                       :EndIf
-                      →∆COPY↓⍨{999::0 ⋄ 1⊣LDRC.Describe'.'}'' ⍝ it's possible that Conga was saved in a semi-initialized state
+                      →∆COPY↓⍨CongaIsUsable ⍝ it's possible that Conga was saved in a semi-initialized state
                   :Else
      ∆COPY:
                       class←⊃⊃⎕CLASS ⎕THIS
                       dyalog←{⍵,'/'↓⍨'/\'∊⍨¯1↑⍵}2 ⎕NQ'.' 'GetEnvironment' 'DYALOG'
                       congaCopied←0
                       :For n :In ns
-                          :Trap 0
+                          :Trap 6 11 22
                               n class.⎕CY dyalog,'ws/conga'
                               LDRC←rootname ResolveCongaRef class⍎n
                               :If ''≡LDRC
@@ -424,21 +472,34 @@
                               :EndIf
                               congaCopied←1
                               :Leave
+                          :Else
+                              qdmx←⎕DMX
+                              msg←qdmx.EM
                           :EndTrap
                       :EndFor
                       :If ~congaCopied
-                          msg←'Neither Conga nor DRC were successfully copied from [DYALOG]/ws/conga'
+                          msg←'Neither Conga nor DRC were successfully copied from [DYALOG]/ws/conga: ',msg
                           →Exit
                       :EndIf
                   :EndIf
               :EndIf
           :EndIf
-          rc←¯1×LDRC≢''
+          rc←¯1×LDRC≡''
      Exit:
       :EndHold
     ∇
 
-    ∇ LDRC←rootname ResolveCongaRef CongaRef;z;failed
+    ∇ r←CongaIsUsable
+    ⍝ Returns 1 when `LDRC` holds an initialised Conga
+      r←0
+      :If ''≢LDRC
+          :Trap 6 16 999
+              r←0=⊃LDRC.Describe'.'
+          :EndTrap
+      :EndIf
+    ∇
+
+    ∇ LDRC←rootname ResolveCongaRef CongaRef;failed;qdmx
     ⍝ CongaRef could be the name of the Conga or DRC namespace, a reference to it, or a reference to an initialised Conga instance
       LDRC←'' ⋄ failed←0
       :Select ⎕NC⊂'CongaRef' ⍝ what is it?
@@ -453,6 +514,7 @@
                   →0⊣LDRC←''
               :End
           :Else ⍝ if Conga is initialised in rapid succession, initialization may fail, so we try twice
+              qdmx←⎕DMX
               :If failed
                   →0⊣LDRC←''
               :Else
@@ -462,13 +524,25 @@
       :Case 9.2 ⍝ instance?  e.g. CongaRef←Conga.Init ''
           LDRC←CongaRef ⍝ an instance is already initialized
       :Case 2.1 ⍝ variable?  e.g. CongaRef←'#.Conga'
-          :Trap 0
+          :Trap 2 6 11   ⍝ Not a valid name, or no such namespace
               LDRC←rootname ResolveCongaRef(⍎∊⍕CongaRef)
+          :Else
+              qdmx←⎕DMX
+              LDRC←''
           :EndTrap
       :EndSelect
     ∇
     :EndSection
 
-    Assert←{⍺←'' ⋄ (,1)≡,⍵:r←1 ⋄ ⎕ML←1 ⋄ ⍺ ⎕SIGNAL 1↓(⊃∊⍵),11}
+    ∇ {r}←{msg}Assert flag
+    ⍝ Signals a DOMAIN ERROR with the message `msg` unless `flag` is a single 1
+      :If 0=⎕NC'msg'
+          msg←''
+      :EndIf
+      r←1
+      :If (,1)≢,flag
+          msg ⎕SIGNAL 11
+      :EndIf
+    ∇
 
 :EndClass

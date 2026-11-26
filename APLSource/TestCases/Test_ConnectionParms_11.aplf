@@ -1,44 +1,24 @@
- R←Test_ConnectionParms_11(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;myParams;dmx;buff
-⍝ Check the "TLSFlags" property
+ R←Test_ConnectionParms_11(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;myParams;dmx;value
+⍝ Check the "TLSFlags" property: validation by default, combined flags are fine
  ⎕IO←1 ⋄ ⎕ML←1
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
  myParams←⎕NEW SMTP.ConnectionParameters
-
- myParams.TLSFlags←buff←64
- →T.PassesIf buff≡myParams.TLSFlags
-
- :Trap 0
-     myParams.TLSFlags←1 2
-     →T.PassesIf 0
- :Else
-     dmx←⎕DMX
-     →T.PassesIf'TLSFlags: not a single integer in 1,2*⍳7 '≡dmx.EM
- :EndTrap
-
- :Trap 0
-     myParams.TLSFlags←'One' 'Two'
-     →T.PassesIf 0
- :Else
-     dmx←⎕DMX
-     →T.PassesIf'TLSFlags: invalid data type'≡dmx.EM
- :EndTrap
-
- :Trap 0
-     myParams.TLSFlags←1024
-     →T.PassesIf 0
- :Else
-     dmx←⎕DMX
-     →T.PassesIf'TLSFlags: not a single integer in 1,2*⍳7'≡dmx.EM
- :EndTrap
-
- :Trap 0
-     myParams.TLSFlags←'One'
-     →T.PassesIf 0
- :Else
-     dmx←⎕DMX
-     →T.PassesIf'TLSFlags: invalid data type'≡dmx.EM
- :EndTrap
+ →T.PassesIf 0≡myParams.TLSFlags
+ :For value :In 32 40 17 63 0
+     myParams.TLSFlags←value
+     →T.PassesIf value≡myParams.TLSFlags
+ :EndFor
+ :For value :In (1 2)('One' 'Two')(64)(¯1)('One')(1.5)
+     :Trap 11
+         myParams.TLSFlags←value
+         →T.PassesIf 0
+     :Else
+         dmx←⎕DMX
+         →T.PassesIf'TLSFlags: not an integer between 0 and 63'≡dmx.EM
+     :EndTrap
+ :EndFor
 
  R←T._OK
+⍝Done

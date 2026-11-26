@@ -8,7 +8,7 @@
  res←∆NewParms SMTP.SendEmailExample'john.doe@example.com'
  →T.PassesIf'Email was sent successfully'≡res
  →T.PassesIf 1=≢∆SERVER.Messages
- →T.PassesIf(⊂'RCPT TO: <john.doe@example.com>')∊∆SERVER.Commands
+ →T.PassesIf(⊂'RCPT TO:<john.doe@example.com>')∊∆SERVER.Commands
 
  ∆SERVER.Clear
  res←∆NewParms SMTP.SendEmailExample'john.doe@example.com' './Test-Files/sample.txt'

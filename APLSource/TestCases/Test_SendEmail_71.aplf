@@ -1,0 +1,21 @@
+ R←Test_SendEmail_71(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;cp;connection;rc;msg;log
+⍝ STARTTLS asked for, but the server does not offer it: an error, and the password is never sent
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ ∆SERVER.Defaults
+ ∆SERVER.Clear
+ cp←∆NewParms
+ cp.(Secure TLSFlags AllowPlainTextAuth)←2 17 0
+ connection←⎕NEW SMTP.Connection(,⊂cp)
+ (rc msg log)←connection.Send ∆NewMail'Created by SMTP''s ',⊃⎕SI
+ →T.PassesIf ¯1=rc
+ →T.PassesIf'The server does not offer STARTTLS'≡msg
+ →T.PassesIf 0=≢∆SERVER.Logons
+ →T.PassesIf~∨/'AUTH'∘≡¨4↑¨∆SERVER.Commands
+ →T.PassesIf~(⊂'STARTTLS')∊∆SERVER.Commands
+ →T.PassesIf~⊃connection.Connected
+
+ R←T._OK
+⍝Done

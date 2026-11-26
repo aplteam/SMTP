@@ -1,0 +1,25 @@
+ R←Test_SendEmail_70(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;cp;connection;rc;msg;log
+⍝ STARTTLS with a server that offers AUTH only after the upgrade, as Gmail does
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ ∆SERVER.Defaults
+ ∆SERVER.Clear
+ ∆SERVER.(OfferSTARTTLS AuthAfterTLSOnly)←1
+ cp←∆NewParms
+ cp.(Secure TLSFlags AllowPlainTextAuth)←2 17 0
+ connection←⎕NEW SMTP.Connection(,⊂cp)
+ (rc msg log)←connection.Send ∆NewMail'Created by SMTP''s ',⊃⎕SI
+ ∆SERVER.Defaults
+ →T.PassesIf 0=rc
+ →T.PassesIf 1=≢∆SERVER.Messages
+ →T.PassesIf 1=≢∆SERVER.Logons
+ →T.PassesIf(⊂'STARTTLS')∊∆SERVER.Commands
+ →T.PassesIf 2=+/'EHLO'∘≡¨4↑¨∆SERVER.Commands
+ →T.PassesIf(∆SERVER.Commands⍳⊂'STARTTLS')<⊃⍸'AUTH'∘≡¨4↑¨∆SERVER.Commands
+ →T.PassesIf∨/'AUTH LOGIN'⍷connection.EHLOResponse     ⍝ The response to the second EHLO
+ →T.PassesIf~∨/'STARTTLS'⍷connection.EHLOResponse
+
+ R←T._OK
+⍝Done

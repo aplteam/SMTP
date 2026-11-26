@@ -5,10 +5,8 @@
     :Field public Subject←''
     :Field public ReplyTo←''
     :Field public Org←''
-    :Field public To←''           ⍝ vector of email addresses
     :Field public CC←''           ⍝ vector of email addresses
     :Field public BCC←''          ⍝ vector of email addresses
-    :Field public Headers←''      ⍝ vector of ('name' 'value')
     :Field public XMailer←''
     :Field public Body←''         ⍝ character vector 'content' or vector of ('MIMEType' 'content')
     :Field public Attachments←''  ⍝ vector of instances of the `Attachment` class.
@@ -36,9 +34,9 @@
       :Implements constructor
       Client←_Client
       XMailer←connectionParams.XMailer
-      ReplyTo←connectionParams.ReplyTo
-      Org←connectionParams.Org
-      From←mailParams.From
+      ReplyTo←connectionParams.ReplyTo Default mailParams.ReplyTo
+      Org←connectionParams.Org Default mailParams.Org
+      From←connectionParams.Userid Default mailParams.From
       Subject←mailParams.Subject
       Body←mailParams.Body
       CC←mailParams.CC
@@ -63,6 +61,7 @@
           →Exit
       :EndIf
       text←'Date: ',now,CRLF
+      text,←'Message-ID: ',(MessageID From),CRLF
       text,←'From'AddressHeader From
       text,←'Reply-To'AddressHeader ReplyTo
       text,←'Organization'TextHeader Org
@@ -81,8 +80,9 @@
       :EndIf
 
       :If 0≠≢Body
-          mime←(1+∨/'<html'⍷⎕C⊃Body)⊃'plain' 'html'
+          mime←(1+IsHTML Body)⊃'plain' 'html'
           text,←'Content-Type: text/',mime,'; charset="UTF-8"',CRLF
+          text,←'Content-Transfer-Encoding: quoted-printable',CRLF
           text,←CRLF
           text,←EncodeBody Body
           text,←CRLF
@@ -105,6 +105,33 @@
      Exit:
     ∇
 
+    ∇ r←default Default value
+    ⍝ Returns `value`, or `default` when `value` is empty
+      r←value
+      :If 0=≢r
+          r←default
+      :EndIf
+    ∇
+
+    ∇ r←MessageID from;domain;⎕RL
+    ⍝ Returns a Message-ID (RFC 5322, 3.6.4): a unique string and the domain of the sender's address `from`.
+    ⍝ Every new instance starts with the same `⎕RL`, so it is set to a random seed here.
+      ⎕RL←⍬
+      domain←('<>'~⍨{⍵↓⍨⍵⍳'@'}extractAddr from)
+      r←'<',(∊⍕¨⎕TS),'.',(⍕?1000000000),'@',domain,'>'
+    ∇
+
+    ∇ r←IsHTML body;lines
+    ⍝ Returns 1 when the first line of `body` that is not empty contains "<html" or starts with "<!doctype html", ignoring case
+      lines←{(∨\' '≠⍵)/⍵}¨⊃,/SplitLines¨body
+      lines←(0<≢¨lines)/lines
+      r←0
+      :If 0<≢lines
+          r←∨/'<html'⍷⎕C⊃lines
+          r∨←'<!doctype html'≡14↑⎕C⊃lines
+      :EndIf
+    ∇
+
     ∇ (msg r)←ProcessAttachment attachment;mimeType;content;filename;path;qdmx
     ⍝ Returns the MIME part for `attachment`, an instance of the `Attachment` class.
     ⍝ `msg` is empty for success; otherwise it says why the file could not be read, and `r` is empty.
@@ -118,7 +145,7 @@
           msg←'cannot read file "',path,'": ',qdmx.EM,{0=≢⍵:'' ⋄ ' (',⍵,')'}3⊃qdmx.OSError
           :Return
       :EndTrap
-      r,←'Content-Type: ',mimeType,'; charset="US-ASCII"; name="',filename,'"',CRLF
+      r,←'Content-Type: ',mimeType,'; name="',filename,'"',CRLF
       r,←'Content-Disposition: attachment; filename="',filename,'"',CRLF
       r,←'Content-Transfer-Encoding: base64',CRLF,CRLF
       r,←chunk Base64Encoding content
@@ -159,11 +186,42 @@
 
     ∇ r←EncodeBody body;lines
     ⍝ `body` is a vector of character vectors, each of which may contain line breaks itself.
-    ⍝ Returns the body as UTF-8 bytes (as characters), every line ending with CRLF.
+    ⍝ Returns the body encoded as quoted-printable (RFC 2045, 6.7), every line ending with CRLF.
+    ⍝ The result is pure ASCII with no line longer than 76 characters, so neither 8BITMIME nor a limit
+    ⍝ on the line length of the server matters.
     ⍝ A lone CR or a lone LF is turned into CRLF as well: SMTP knows no other line end, and some servers
     ⍝ treat a lone LF as one, which would make dot-stuffing incomplete.
       lines←⊃,/SplitLines¨body
-      r←⎕UCS'UTF-8'⎕UCS∊lines,¨⊂CRLF
+      r←∊(QuotedPrintable¨lines),¨⊂CRLF
+    ∇
+
+    ∇ r←QuotedPrintable line;bytes;literal;tokens;token;current
+      :Access Public Shared
+    ⍝ Returns the single line of text `line` (no line breaks) encoded as quoted-printable (RFC 2045, 6.7).
+    ⍝ The characters are converted to UTF-8 first. Printable ASCII characters except "=" stay as they are,
+    ⍝ every other byte becomes "=" followed by two hex digits, and so does a blank or a tab at the end of
+    ⍝ the line. Lines longer than 76 characters are broken with soft line breaks: "=" at the end of a line.
+      bytes←'UTF-8'⎕UCS line
+      literal←(bytes∊9 32)∨(bytes≥33)∧(bytes≤126)∧bytes≠61
+      :If 0<≢bytes
+      :AndIf (¯1↑bytes)∊9 32
+          literal[≢literal]←0                    ⍝ Trailing white space might get lost on the way
+      :EndIf
+      tokens←↓'=','0123456789ABCDEF'[⎕IO+⍉16 16⊤bytes]
+      (literal/tokens)←,¨⎕UCS literal/bytes
+      r←∊tokens
+      :If 76<≢r
+          r←''
+          current←''
+          :For token :In tokens
+              :If 75<(≢current)+≢token
+                  r,←current,'=',CRLF
+                  current←''
+              :EndIf
+              current,←token
+          :EndFor
+          r,←current
+      :EndIf
     ∇
 
     ∇ r←SplitLines text;cr;lf

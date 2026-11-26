@@ -5,7 +5,7 @@
  R←T._Failed
 
  tempFile←(FilesAndDirs.GetTempPath),'SMTP-Test-',(⍕⎕TS[7]),'.txt'
- (⊂'Some text')⎕NPUT tempFile
+ (⊂'Some text')⎕NPUT tempFile 1         ⍝ Overwrite a file left behind by an aborted run
  parms←∆NewMail'Attachment test'
  parms.From←'tester@aplteam.test'
  parms.AddAttachment tempFile

@@ -1,0 +1,31 @@
+ R←Test_Compose_14(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;cp;parms;rc;msg;text;long;body;encoded;lines
+⍝ The body is sent as quoted-printable: pure ASCII, no line longer than 76 characters
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ →T.PassesIf'a=3Db'≡SMTP.Message.QuotedPrintable'a=b'
+ →T.PassesIf'Prim=E2=86=90'≡SMTP.Message.QuotedPrintable'Prim←'
+ →T.PassesIf'trailing=20'≡SMTP.Message.QuotedPrintable'trailing '
+ →T.PassesIf'tab=09'≡SMTP.Message.QuotedPrintable'tab',⎕UCS 9
+ →T.PassesIf'inner blank'≡SMTP.Message.QuotedPrintable'inner blank'
+ →T.PassesIf''≡SMTP.Message.QuotedPrintable''
+ →T.PassesIf(76⍴'x')≡SMTP.Message.QuotedPrintable 76⍴'x'
+
+ cp←∆OfflineParms
+ parms←∆NewMail'Quoted-printable'
+ long←∊100⍴⊂'ab⍵='
+ body←'Line one'(,'.')'' long('Ends with a blank ')
+ parms.Body←body
+ (rc msg text)←cp ∆Compose parms
+ →T.PassesIf 0=rc
+ →T.PassesIf'quoted-printable'≡text ∆Header'Content-Transfer-Encoding'
+ →T.PassesIf∧/127≥⎕UCS text
+ lines←SMTP.Message.SplitLines text
+ →T.PassesIf∧/76≥≢¨lines
+ →T.PassesIf∨/body⍷SMTP.Message.SplitLines ∆DecodeQP text
+ encoded←SMTP.Message.QuotedPrintable long
+ →T.PassesIf∧/'='=⊃∘⌽¨¯1↓SMTP.Message.SplitLines encoded   ⍝ Soft line breaks
+
+ R←T._OK
+⍝Done

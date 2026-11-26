@@ -1,0 +1,21 @@
+ R←Test_SendEmail_72(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;cp;connection;rc;msg;log
+⍝ STARTTLS with the default TLSFlags: the test certificate cannot be validated, so the password is never sent
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ ∆SERVER.Defaults
+ ∆SERVER.Clear
+ ∆SERVER.OfferSTARTTLS←1
+ cp←∆NewParms
+ cp.(Secure AllowPlainTextAuth)←2 0
+ connection←⎕NEW SMTP.Connection(,⊂cp)
+ (rc msg log)←connection.Send ∆NewMail'Created by SMTP''s ',⊃⎕SI
+ ∆SERVER.Defaults
+ →T.PassesIf 0≠rc
+ →T.PassesIf 0=≢∆SERVER.Logons
+ →T.PassesIf 0=≢∆SERVER.Messages
+ →T.PassesIf~⊃connection.Connected
+
+ R←T._OK
+⍝Done

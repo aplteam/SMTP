@@ -44,7 +44,7 @@
         ∇
     :EndProperty
 
-    ∇ r←GetAllMimeTypes;mat;row
+    ∇ r←GetAllMimeTypes
     ⍝ Returns a matrix with two columns: extension and Mime type
       :Access Public Shared
       r←''
@@ -60,6 +60,7 @@
       r,←⊂'.html' 'text/html'
       r,←⊂'.ico' 'image/vnd.microsoft.ico'
       r,←⊂'.jpeg' 'image/jpeg'
+      r,←⊂'.jpg' 'image/jpeg'
       r,←⊂'.js' 'text/javascript'
       r,←⊂'.json' 'application/json'
       r,←⊂'.mp3' 'audio/mpeg'
@@ -87,7 +88,7 @@
       r,←⊂'.xlsx' 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
       r,←⊂'.xml' 'text/xml'
       r,←⊂'.zip' 'application/zip'
-      r,←⊂'.7z' 'application/x-7z-compresses'
+      r,←⊂'.7z' 'application/x-7z-compressed'
       r←↑r
     ∇
 
@@ -102,6 +103,15 @@
       :EndIf
     ∇
 
-    Assert←{⍺←'' ⋄ (,1)≡,⍵:r←1 ⋄ ⎕ML←1 ⋄ ⍺ ⎕SIGNAL 1↓(⊃∊⍵),11}
+    ∇ {r}←{msg}Assert flag
+    ⍝ Signals a DOMAIN ERROR with the message `msg` unless `flag` is a single 1
+      :If 0=⎕NC'msg'
+          msg←''
+      :EndIf
+      r←1
+      :If (,1)≢,flag
+          msg ⎕SIGNAL 11
+      :EndIf
+    ∇
 
 :EndClass

@@ -1,0 +1,29 @@
+ R←Test_SendEmail_73(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;server;cp;connection;rc;msg;log;results
+⍝ TLS from the first byte (Secure 1): accepted with TLSFlags 1+16, refused with the default 0
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ server←⎕NEW FakeSMTPServer
+ server.TLS←1
+ {}server.Start Conga
+ cp←∆NewParms
+ cp.(Secure Port TLSFlags AllowPlainTextAuth)←1 server.Port 17 0
+ connection←⎕NEW SMTP.Connection(,⊂cp)
+ (rc msg log)←connection.Send ∆NewMail'Created by SMTP''s ',⊃⎕SI
+ results←⊂rc msg(≢server.Messages)(≢server.Logons)
+ ⎕EX'connection'
+ cp.TLSFlags←0
+ connection←⎕NEW SMTP.Connection(,⊂cp)
+ (rc msg log)←connection.Send ∆NewMail'Created by SMTP''s ',⊃⎕SI
+ results,←⊂rc msg(≢server.Messages)(≢server.Logons)
+ ⎕EX'connection'
+ server.Stop
+ →T.PassesIf 0=⊃1⊃results
+ →T.PassesIf 1 1≡2↓1⊃results
+ →T.PassesIf ¯1=⊃2⊃results
+ →T.PassesIf'Conga error: 1202'≡17↑2⊃2⊃results
+ →T.PassesIf 1 1≡2↓2⊃results
+
+ R←T._OK
+⍝Done

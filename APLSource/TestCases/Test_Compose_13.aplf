@@ -1,0 +1,21 @@
+ R←Test_Compose_13(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;cp;parms;rc;msg;text
+⍝ `Org` and `ReplyTo` of `MailParameters` override those of `ConnectionParameters`
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ cp←∆OfflineParms
+ cp.Org←'Connection Org'
+ cp.ReplyTo←'connection@example.com'
+ parms←∆NewMail'Org and ReplyTo'
+ (rc msg text)←cp ∆Compose parms
+ →T.PassesIf'Connection Org'≡text ∆Header'Organization'
+ →T.PassesIf'<connection@example.com>'≡text ∆Header'Reply-To'
+ parms.Org←'Mail Org'
+ parms.ReplyTo←'mail@example.com'
+ (rc msg text)←cp ∆Compose parms
+ →T.PassesIf'Mail Org'≡text ∆Header'Organization'
+ →T.PassesIf'<mail@example.com>'≡text ∆Header'Reply-To'
+
+ R←T._OK
+⍝Done

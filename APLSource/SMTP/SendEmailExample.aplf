@@ -1,7 +1,7 @@
  r←{connectionParms}SendEmailExample y;emailAddress;filenames;myConnection;mailParms;rc;msg;log
 ⍝ Sends a test email to an email address, using your own SMTP account.\\
 ⍝ `⍺` must be an instance of `ConnectionParameters` with at least `Server`, `Userid` and `Password` set,
-⍝ and `Port` and `Secure` if the defaults (465 and 1) are not right for your server.\\
+⍝ and `Secure` if the default, TLS from the first byte on port 465, is not right for your server.\\
 ⍝ `⍵` is either an email address, or an email address followed by one or more filenames:\\
 ⍝ `'john.doe@example.com'`\\
 ⍝ `'john.doe@example.com' 'report.pdf' 'data.csv'`\\

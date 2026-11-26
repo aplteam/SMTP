@@ -1,25 +1,36 @@
- R←Test_ConnectionParms_20(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;myParams;dmx;buff;msg
+ R←Test_ConnectionParms_20(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;myParams;msg;plain
 ⍝ Exercise the "PerformChecks" method
  ⎕IO←1 ⋄ ⎕ML←1
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
+ plain←'A password is not sent over an unencrypted connection (Secure 0) unless AllowPlainTextAuth is 1'
  myParams←⎕NEW SMTP.ConnectionParameters
-
  msg←myParams.PerformChecks ⍬
- →T.PassesIf 3=','+.=msg
- myParams.Userid←'Foo'
+ →T.PassesIf'Missing: "Domain","Server"'≡msg
+ myParams.Userid←'foo@example.com'
  msg←myParams.PerformChecks ⍬
- →T.PassesIf 2=','+.=msg
+ →T.PassesIf'Missing: "Server"'≡msg
+ myParams.Server←'smtp.example.com'
+ msg←myParams.PerformChecks ⍬
+ →T.PassesIf 0=≢msg                    ⍝ No password is fine: no authentication then
  myParams.Password←'12345678'
  msg←myParams.PerformChecks ⍬
- →T.PassesIf 1=','+.=msg
- myParams.Server←'smtp.google.com'
+ →T.PassesIf 0=≢msg
+ myParams.Secure←2
  msg←myParams.PerformChecks ⍬
- →T.PassesIf 0=','+.=msg
- →T.PassesIf 0<≢msg
- myParams.Domain←'wherever.com'
+ →T.PassesIf 0=≢msg
+ myParams.Secure←0
+ msg←myParams.PerformChecks ⍬
+ →T.PassesIf plain≡msg
+ myParams.AllowPlainTextAuth←1
  msg←myParams.PerformChecks ⍬
  →T.PassesIf 0=≢msg
 
+ myParams←⎕NEW SMTP.ConnectionParameters
+ myParams.(Domain Server Password Secure)←'example.com' 'smtp.example.com' 'secret' 0
+ msg←myParams.PerformChecks ⍬
+ →T.PassesIf('Missing: "Userid"; ',plain)≡msg
+
  R←T._OK
+⍝Done

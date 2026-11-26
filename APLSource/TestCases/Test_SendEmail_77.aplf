@@ -1,0 +1,15 @@
+ R←Test_SendEmail_77(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;parms;rc;msg;log;text
+⍝ `Send` does not change the caller's `MailParameters`: an empty `From` stays empty, and `Userid` is used
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ ∆SERVER.Defaults
+ parms←∆NewMail'Created by SMTP''s ',⊃⎕SI
+ (rc msg log text)←∆Send parms
+ →T.PassesIf 0=rc
+ →T.PassesIf 0=≢parms.From
+ →T.PassesIf(⊂'MAIL FROM:<tester@aplteam.test>')∊∆SERVER.Commands
+
+ R←T._OK
+⍝Done

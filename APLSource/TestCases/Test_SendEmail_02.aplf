@@ -9,7 +9,7 @@
  (rc msg log text)←∆Send parms
  →T.PassesIf 0=rc
  →T.PassesIf parms.Subject≡∆DecodeWords text ∆Header'Subject'
- lines←{'UTF-8'⎕UCS ⎕UCS ⍵}¨SMTP.Message.SplitLines text
+ lines←SMTP.Message.SplitLines ∆DecodeQP text
  →T.PassesIf(⊂⊃parms.Body)∊lines
 
  R←T._OK

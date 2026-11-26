@@ -1,0 +1,21 @@
+ R←Test_SendEmail_74(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;cp;dmx
+⍝ A password over an unencrypted connection is refused unless `AllowPlainTextAuth` is 1
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ ∆SERVER.Defaults
+ ∆SERVER.Clear
+ cp←∆NewParms
+ cp.AllowPlainTextAuth←0
+ :Trap 11
+     {}⎕NEW SMTP.Connection(,⊂cp)
+     →T.PassesIf 0
+ :Else
+     dmx←⎕DMX
+     →T.PassesIf'A password is not sent over an unencrypted connection (Secure 0) unless AllowPlainTextAuth is 1'≡dmx.EM
+ :EndTrap
+ →T.PassesIf 0=≢∆SERVER.Commands
+
+ R←T._OK
+⍝Done

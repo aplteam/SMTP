@@ -1,0 +1,19 @@
+ R←Test_Compose_10(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;parms;rc;msg;text;id1;id2
+⍝ A Message-ID header with the sender's domain, different for every message
+ ⎕IO←1 ⋄ ⎕ML←1
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←∆NewMail'Message-ID'
+ parms.From←'Kai <kai@example.com>'
+ (rc msg text)←∆Compose parms
+ →T.PassesIf 0=rc
+ id1←text ∆Header'Message-ID'
+ →T.PassesIf'<'=⊃id1
+ →T.PassesIf'@example.com>'≡(-13)↑id1
+ (rc msg text)←∆Compose parms
+ id2←text ∆Header'Message-ID'
+ →T.PassesIf id1≢id2
+
+ R←T._OK
+⍝Done

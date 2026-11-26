@@ -12,6 +12,8 @@
       _Subject←''
       _Body←''
       _Attachments←''
+      _Org←''
+      _ReplyTo←''
     ∇
 
     :Property To
@@ -81,6 +83,36 @@
         ∇
     :EndProperty
 
+    :Property Org
+    ⍝ Optional: the content of the "Organization" header. Overrides `ConnectionParameters.Org` when not empty.
+    :Access public Instance
+        ∇ r←get
+          r←_Org
+        ∇
+        ∇ set arg
+          'Org: not a simple character vector'Assert(⎕DR arg.NewValue)∊80 160 320
+          'Org: must not contain CR or LF'Assert NoLineBreaks arg.NewValue
+          _Org←arg.NewValue
+        ∇
+    :EndProperty
+
+    :Property ReplyTo
+    ⍝ Optional: an email address for the "Reply-To" header. Overrides `ConnectionParameters.ReplyTo` when not empty.
+    :Access public Instance
+        ∇ r←get
+          r←_ReplyTo
+        ∇
+        ∇ set arg
+          'ReplyTo: not a simple character vector'Assert(⎕DR arg.NewValue)∊80 160 320
+          'ReplyTo: must not contain CR or LF'Assert NoLineBreaks arg.NewValue
+          :If 0<≢arg.NewValue
+              'ReplyTo: does not carry an @'Assert'@'∊arg.NewValue
+              'ReplyTo: not a valid email address'Assert 5<≢arg.NewValue
+          :EndIf
+          _ReplyTo←arg.NewValue
+        ∇
+    :EndProperty
+
     :Property Subject
     ⍝ Simple character vector that is going to be the subject line of the email.
     ⍝ Any Unicode character is fine; it is encoded as required (RFC 2047).
@@ -146,8 +178,6 @@
       :EndIf
     ∇
 
-    Assert←{⍺←'' ⋄ (,1)≡,⍵:r←1 ⋄ ⎕ML←1 ⋄ ⍺ ⎕SIGNAL 1↓(⊃∊⍵),11}
-
     ∇ r←NoLineBreaks text
     ⍝ Returns 1 when `text` contains neither CR nor LF. A line break in a header or an SMTP command
     ⍝ would allow injecting headers or commands.
@@ -170,6 +200,17 @@
       :EndIf
       :If 0<≢msg
           msg←'Missing: ',⊃{⍺,',',⍵}/msg
+      :EndIf
+    ∇
+
+    ∇ {r}←{msg}Assert flag
+    ⍝ Signals a DOMAIN ERROR with the message `msg` unless `flag` is a single 1
+      :If 0=⎕NC'msg'
+          msg←''
+      :EndIf
+      r←1
+      :If (,1)≢,flag
+          msg ⎕SIGNAL 11
       :EndIf
     ∇
 

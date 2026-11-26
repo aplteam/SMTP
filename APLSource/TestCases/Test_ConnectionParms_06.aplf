@@ -1,28 +1,30 @@
- R←Test_ConnectionParms_06(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;myParams;dmx;buff
-⍝ Check the "Secure" property
+ R←Test_ConnectionParms_06(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;myParams;dmx;value
+⍝ Check the "Secure" property, and that "Port" follows it as long as "Port" is not set
  ⎕IO←1 ⋄ ⎕ML←1
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
  myParams←⎕NEW SMTP.ConnectionParameters
+ →T.PassesIf 1≡myParams.Secure
+ →T.PassesIf 465≡myParams.Port
+ :For value :In 0 2 1
+     myParams.Secure←value
+     →T.PassesIf value≡myParams.Secure
+     →T.PassesIf((1+value)⊃25 465 587)≡myParams.Port
+ :EndFor
+ myParams.Port←2525
+ myParams.Secure←2
+ →T.PassesIf 2525≡myParams.Port
 
- myParams.Secure←buff←0
- →T.PassesIf buff≡myParams.Secure
-
- :Trap 0
-     myParams.Secure←1 2
-     →T.PassesIf 0
- :Else
-     dmx←⎕DMX
-     →T.PassesIf'Secure: not a Boolean'≡dmx.EM
- :EndTrap
-
- :Trap 0
-     myParams.Secure←'One' 'Two'
-     →T.PassesIf 0
- :Else
-     dmx←⎕DMX
-     →T.PassesIf'Secure: not a Boolean'≡dmx.EM
- :EndTrap
+ :For value :In (1 2)(3)('One' 'Two')
+     :Trap 11
+         myParams.Secure←value
+         →T.PassesIf 0
+     :Else
+         dmx←⎕DMX
+         →T.PassesIf'Secure: must be 0, 1 or 2'≡dmx.EM
+     :EndTrap
+ :EndFor
 
  R←T._OK
+⍝Done

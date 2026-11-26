@@ -1,5 +1,5 @@
  R←Test_SendEmail_58(stopFlag batchFlag);⎕IO;⎕ML;⎕TRAP;connection;rc;msg;log
-⍝ A server that does not answer: `Do` gives up after three attempts of two seconds each, so this takes 6 seconds.
+⍝ A server that does not answer: `Do` gives up after 6 seconds, so this takes 6 seconds.
 ⍝ The connection is then forgotten, and the next `Send` connects again.
  ⎕IO←1 ⋄ ⎕ML←1
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')

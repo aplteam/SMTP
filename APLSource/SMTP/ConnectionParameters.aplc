@@ -8,13 +8,14 @@
       _Server←''                        ⍝ server address
       _Password←''                      ⍝ optional password (if server requires authentication)
       _Userid←''                        ⍝ userid for authentication; an empty `MailParameters.From` defaults to this
-      _Secure←1                         ⍝ 1=SSL/TLS, 0 = not secure
-      _Port←465                         ⍝ server port (465 for SSL/TLS; 25 or 587 for an unencrypted connection)
+      _Secure←1                         ⍝ 0 = not encrypted, 1 = TLS from the first byte, 2 = STARTTLS
+      _Port←⍬                           ⍝ server port; as long as it is empty, `Port` follows `Secure`
       _Domain←''                        ⍝ the client's domain, sent with EHLO; defaults to the part of `Userid` after the @
       _Org←''                           ⍝ optional organization
       _ReplyTo←''                       ⍝ optional reply to email address
       _XMailer←'APLTeam SMTP Client',VersionSuffix  ⍝ client identifier
-      _TLSFlags←32                      ⍝ Default: accept server certificate without validating it (insecure; see Conga User Guide Appendix C)
+      _TLSFlags←0                       ⍝ Validate the server certificate fully (see Conga User Guide Appendix C)
+      _AllowPlainTextAuth←0             ⍝ 1 allows sending a password over an unencrypted connection
     ∇
 
     :Property Server
@@ -57,22 +58,26 @@
     :EndProperty
 
     :Property Secure
-    ⍝ Boolean that decides whether communication is secured or not
+    ⍝ 0 = not encrypted, 1 = TLS from the first byte (usually port 465), 2 = STARTTLS (usually port 587)
     :Access public Instance
         ∇ r←get
           r←_Secure
         ∇
         ∇ set arg
-          'Secure: not a Boolean'Assert(⊂arg.NewValue)∊0 1
-          _Secure←arg.NewValue
+          'Secure: must be 0, 1 or 2'Assert(⊂arg.NewValue)∊0 1 2
+          _Secure←⊃arg.NewValue
         ∇
     :EndProperty
 
     :Property Port
-    ⍝ Integer between 1 and 65535
+    ⍝ Integer between 1 and 65535. As long as it is not set, it follows `Secure`: 25 for 0, 465 for 1 and 587 for 2.
     :Access public Instance
         ∇ r←get
-          r←_Port
+          :If 0=≢_Port
+              r←(1+_Secure)⊃25 465 587
+          :Else
+              r←_Port
+          :EndIf
         ∇
         ∇ set arg
           'Port: not an integer between 1 and 65535'Assert(⎕DR arg.NewValue)∊83 163 323
@@ -143,22 +148,32 @@
     :EndProperty
 
     :Property TLSFlags
-    ⍝ Certificate validation flags for Conga, see Conga User Guide Appendix C.
-    ⍝ The default, 32, accepts the server certificate without validating it: the connection is encrypted,
-    ⍝ but nothing makes sure that the other end really is the server you asked for.
+    ⍝ Certificate validation flags for Conga, see Conga User Guide Appendix C. They may be added together.
+    ⍝ The default, 0, validates the server certificate fully. 32 accepts it without validating it: the
+    ⍝ connection is encrypted then, but nothing makes sure that the other end really is the server you asked for.
     :Access public Instance
         ∇ r←get
           r←_TLSFlags
         ∇
         ∇ set arg
-          'TLSFlags: invalid data type'Assert(⎕DR arg.NewValue)∊83 163
-          'TLSFlags: not a single integer in 1,2*⍳7 'Assert 1=≢arg.NewValue
-          'TLSFlags: not a single integer in 1,2*⍳7'Assert(⊂arg.NewValue)∊1,2*⍳7
+          'TLSFlags: not an integer between 0 and 63'Assert(⎕DR arg.NewValue)∊83 163
+          'TLSFlags: not an integer between 0 and 63'Assert 1=≢arg.NewValue
+          'TLSFlags: not an integer between 0 and 63'Assert(⊃arg.NewValue)∊¯1+⍳64
           _TLSFlags←⊃arg.NewValue
         ∇
     :EndProperty
 
-    Assert←{⍺←'' ⋄ (,1)≡,⍵:r←1 ⋄ ⎕ML←1 ⋄ ⍺ ⎕SIGNAL 1↓(⊃∊⍵),11}
+    :Property AllowPlainTextAuth
+    ⍝ Boolean, default 0. A password is sent over an unencrypted connection (`Secure` 0) only when this is 1.
+    :Access public Instance
+        ∇ r←get
+          r←_AllowPlainTextAuth
+        ∇
+        ∇ set arg
+          'AllowPlainTextAuth: not a Boolean'Assert(⊂arg.NewValue)∊0 1
+          _AllowPlainTextAuth←⊃arg.NewValue
+        ∇
+    :EndProperty
 
     ∇ r←VersionSuffix
     ⍝ Returns a blank followed by the package's version number, or '' when no version number is available
@@ -175,27 +190,40 @@
       r←~∨/(⎕UCS 10 13)∊text
     ∇
 
-    ∇ msg←PerformChecks dummy
+    ∇ msg←PerformChecks dummy;missing
     ⍝ Call this in order to check the parameters for completeness and consistency.
     ⍝ Checks all settings. If `msg` is empty then everything is OK.
       :Access Public Instance
       msg←''
+      missing←''
       :If 0=≢Domain
-          msg,←⊂'"Domain"'
+          missing,←⊂'"Domain"'
       :EndIf
       :If 0=≢_Server
-          msg,←⊂'"Server"'
+          missing,←⊂'"Server"'
       :EndIf
-      :If _Secure
-          :If 0=≢_Password
-              msg,←⊂'"Password"'
-          :EndIf
-          :If 0=≢_Userid
-              msg,←⊂'"Userid"'
-          :EndIf
+      :If 0<≢_Password
+      :AndIf 0=≢_Userid
+          missing,←⊂'"Userid"'
       :EndIf
-      :If 0<≢msg
-          msg←'Missing: ',⊃{⍺,',',⍵}/msg
+      :If 0<≢missing
+          msg←'Missing: ',⊃{⍺,',',⍵}/missing
+      :EndIf
+      :If 0=_Secure
+      :AndIf 0<≢_Password
+      :AndIf ~_AllowPlainTextAuth
+          msg,←((0<≢msg)/'; '),'A password is not sent over an unencrypted connection (Secure 0) unless AllowPlainTextAuth is 1'
+      :EndIf
+    ∇
+
+    ∇ {r}←{msg}Assert flag
+    ⍝ Signals a DOMAIN ERROR with the message `msg` unless `flag` is a single 1
+      :If 0=⎕NC'msg'
+          msg←''
+      :EndIf
+      r←1
+      :If (,1)≢,flag
+          msg ⎕SIGNAL 11
       :EndIf
     ∇
 

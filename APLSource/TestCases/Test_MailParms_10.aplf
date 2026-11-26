@@ -5,7 +5,7 @@
  R←T._Failed
 
  myParams←⎕NEW SMTP.MailParameters
- expected←'To' 'CC' 'BCC' 'Subject' 'Body' 'Attachments' 'From'
+ expected←'To' 'CC' 'BCC' 'Subject' 'Body' 'Attachments' 'From' 'Org' 'ReplyTo'
  →T.PassesIf expected ∆LazyMatch myParams.⎕NL-2
 
  R←T._OK
