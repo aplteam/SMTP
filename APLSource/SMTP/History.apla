@@ -1,5 +1,5 @@
 (
- '* 4.0.0 from 2026-11-26'
+ '* 4.0.0 from 2026-11-28'
  '  * STARTTLS: `ConnectionParameters.Secure` accepts 2 for it, usually on port 587. A server that does not'
  '    offer STARTTLS is an error; there is no fallback to an unencrypted connection.'
  '  * `ConnectionParameters.Port` follows `Secure` as long as it is not set: 25 for 0, 465 for 1, 587 for 2.'

@@ -16,7 +16,7 @@
  :EndIf
  R←T._Failed
 
- cfg←⎕JSON⍠('Dialect' 'JSON5')⊢⊃⎕NGET filename
+ cfg←⎕JSON⍠('Dialect' 'JSON5')⊢⊃⎕NGET filename~''''
  cp←⎕NEW ##.SMTP.ConnectionParameters
  cp.Server←cfg.Server
  cp.Secure←cfg.Secure
