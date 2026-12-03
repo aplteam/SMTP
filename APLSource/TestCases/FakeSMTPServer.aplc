@@ -88,6 +88,11 @@
           secure←('X509'_cert)('SSLValidation' 0)
       :EndIf
       :For port :In 52524+⍳20
+      ⍝ Conga sets SO_REUSEPORT, so on Linux Srv succeeds even on a port another server listens on.
+      ⍝ Then both share the port and the kernel spreads connections between them: skip such ports.
+          :If PortInUse port
+              :Continue
+          :EndIf
           :If 0=⊃rc←_conga.Srv('' '127.0.0.1'port'Text' 1000000,secure)
               _srv←2⊃rc
               Port←port
@@ -98,6 +103,14 @@
       _stop←0
       _tid←Loop&0
       r←Port
+    ∇
+
+    ∇ r←PortInUse port;rc
+    ⍝ Returns 1 when something accepts connections on 127.0.0.1 at `port`
+      rc←_conga.Clt('' '127.0.0.1'port'Text' 1000000)
+      :If r←0=⊃rc
+          {}_conga.Close 2⊃rc
+      :EndIf
     ∇
 
     ∇ r←LoadCertificate;folder
