@@ -11,9 +11,10 @@
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._NotApplicable
  filename←2 ⎕NQ'.' 'GetEnvironment' 'SMTP_TEST_CONFIG'
- :If 0=≢filename
+:If 0=≢filename
      :Return
  :EndIf
+ ('File "',filename,'" does not exist')Assert ⎕NEXISTS filename
  R←T._Failed
 
  cfg←⎕JSON⍠('Dialect' 'JSON5')⊢⊃⎕NGET filename~''''
