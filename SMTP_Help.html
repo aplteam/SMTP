@@ -3,265 +3,517 @@
 <head>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta charset="utf-8">
-<title>Meddy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
 <style media="screen">
-html{line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;}body{margin:0;}article,aside,footer,header,nav,section{display:block;}h1{font-size:2em;margin:0.67em 0;}figcaption,figure,main{display:block;}figure{margin:1em 40px;}hr{box-sizing:content-box;height:0;overflow:visible;}pre{font-family:monospace, monospace;font-size:1em;}a{background-color:transparent;-webkit-text-decoration-skip:objects;}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted;}b,strong{font-weight:inherit;}b,strong{font-weight:bolder;}code,kbd,samp{font-family:monospace, monospace;font-size:1em;}dfn{font-style:italic;}mark{background-color:#ff0;color:#000;}small{font-size:0.8em;}sub,sup{font-size:0.75em;line-height:0;position:relative;vertical-align:baseline;}sub{bottom:-0.25em;}sup{top:-0.5em;}audio,video{display:inline-block;}audio:not([controls]){display:none;height:0;}img{border-style:none;}svg:not(:root){overflow:hidden;}button,input,optgroup,select,textarea{font-family:sans-serif;font-size:1em;line-height:1.15;margin:0;}button,input{overflow:visible;}button,select{text-transform:none;}button,html [type="button"], [type="reset"],[type="submit"]{-webkit-appearance:button;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner{border-style:none;padding:0;}button:-moz-focusring,[type="button"]:-moz-focusring,[type="reset"]:-moz-focusring,[type="submit"]:-moz-focusring{outline:1px dotted ButtonText;}fieldset{padding:0.35em 0.75em 0.625em;}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal;}progress{display:inline-block;vertical-align:baseline;}textarea{overflow:auto;}[type="checkbox"],[type="radio"]{box-sizing:border-box;padding:0;}[type="number"]::-webkit-inner-spin-button,[type="number"]::-webkit-outer-spin-button{height:auto;}[type="search"]{-webkit-appearance:textfield;outline-offset:-2px;}[type="search"]::-webkit-search-cancel-button,[type="search"]::-webkit-search-decoration{-webkit-appearance:none;}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit;}details, menu{display:block;}summary{display:list-item;}canvas{display:inline-block;}template{display:none;}[hidden]{display:none;}body{margin:0;font-family:"Bookman Old Style", "Callisto MT", Bookman, "Goudy Old Style", Garamond, serif;background-color:#fdfdfd;font-size:18px;line-height:1.4;max-width:900px;padding:0.83em;color:#292929;word-wrap:break-word;overflow-wrap:break-word;}h1, h2, h3, h4, h5, h6{color:#404040;font-weight:800;padding-left:0;}h1, h2, h3, h4, h5, h6{font-family:"Century Gothic", Verdana, "Sans";}h1, h2, h3, h4, p{margin-bottom:0.88em;}h1{font-size:1.8em;margin:0.27em 0 1.11em 0;}h1 > code, h2 > code, h3 > code, h4 > code, h5 > code, h6 > code{font-size:1em;background-color:inherit;}h2{font-size:1.44em;margin:0.55em 0 0.55em 0;padding-top:0.55em;border-bottom:1px solid Silver;}h3{margin:0;margin-top:0.55em;font-size:1.22em;}nav h3{font-size:0.88em;margin-left:0.83em;margin-bottom:0.27em;}h4{font-size:1em;margin:0;margin-top:0.55em;}h5{font-size:0.94em;margin:0;margin-top:0.66em;padding:0;}h6{font-size:0.88em;margin:0;margin-top:0.66em;padding:0;}a{color:#0099ff;margin:0;padding:0;vertical-align:baseline;}a:visited{color:purple;}a.autoheader_anchor{text-decoration:none;}ul{list-style-type:disc;}ul, ol{padding:0;margin:0;}dd{padding-top:0.25em;}p.first_dd{padding-top:0.25em;}li > ul, ol{padding-bottom:0;}li{line-height:1.3;margin-left:1.38em;margin-bottom:0.55em;}ul > li{margin-left:2.5em;}ol > li{margin-left:2.5em;}li ul{margin-left:0.55em;}li ul{margin-left:0.27em;}li p{padding:1px 0 0 0;margin:0.55em 0 0.27em 0;line-height:1.3;}ul, ol{line-height:1.3;padding:0.33em 0 0 0;margin:0.5em;}p{line-height:1.2;padding:0.40em 0 0 0;margin:0;}pre{overflow:scroll;padding:0.55em 0.27em;margin:0.55em 0 0.55em 0 !important;background-color:#faebd7;color:#3e3e3e;border:1px Silver dashed;display:block;font-family:APLFont, monospace;font-weight:normal;white-space:pre-wrap;}pre > code{line-height:1.2;border:0;padding:0;margin:0;background-color:inherit;color:inherit;font-weight:inherit;white-space:pre-wrap;}td code{padding:0;}a code{padding:0;font-size:1em;}nav code{background-color:inherit;font-weight:400;color:inherit;}code{font-family:APLFont, monospace;color:Black;font-weight:800;line-height:1.2;font-size:0.88em;margin:0;color:#950000;padding:0 0.16em;}tbody tr:nth-child(even){background-color:#F0F0F0;}th{background-color:#E6E6E6;color:black;}th, td{padding:0.16em 0.55em;vertical-align:top;}table td + td{border-left:1px solid gray;}table th + th{border-left:1px solid gray;}table{border-color:Black;margin:1.5em 0;border:2px black;border-collapse:collapse;font-family:APLFont;font-size:0.88em;line-height:1.2;border:1px solid Gray;}li > table{margin:0.55em 0 0.55em 0;}tr{margin:1.11em;}th{font-weight:bold;}tfoot td{font-weight:bold;}blockquote{border-left:0.27em solid silver;padding-left:0.27em;margin:0.83em 0.27em 0.83em 0.55em;}blockquote ul li{margin-left:1.38em;}blockquote ol li{margin-left:1.38em;}li > blockquote{margin-left:0;}nav{background-color:#f5f5f5;border:1px solid Black;padding:0.55em;margin:0.55em;margin-right:0;box-shadow:0.27em 0.27em 0.27em Gray;overflow:hidden;clear:both;}nav#main_nav{position:fixed;top:0;right:0.55em;float:none;width:auto;}nav#main_nav_no_collapse li{font-size:0.77rem;}nav#main_nav_no_collapse li{line-height:1.5;}nav ul{list-style-type:none;margin:0 0 0.11em 0;padding:0;}nav a:visited{color:black;}nav ul li{margin-bottom:0.16em;}nav li p{margin:0;padding:0;line-height:1;margin:0;padding:0;}nav li{font-size:0.75rem;line-height:1.3;padding:0;margin-top:0;margin-bottom:0;margin-left:0.83em;}nav p{font-weight:bold;font-size:0.75rem;padding-top:0;}dl{margin-top:0.1em;margin-bottom:0.1em;}dt{margin-top:0.75em;margin-bottom:0.1em;font-weight:800;}label#hide_toc_label{font-size:0.8em;}.toc-container{position:relative;height:auto;}div.toc-container h1{font-size:0.88em;margin:0.27em 0 0.27em 0;}[type="checkbox"]{position:absolute;left:-9999px;}label{display:block;width:100%;height:1.1em;cursor:pointer;top:0;padding-left:1.1em;}label:before{content:'Table of contents \25BC';font-weight:bold;font-size:90%;padding-bottom:0;}[type="checkbox"] ~ div{display:none;}[type="checkbox"]:checked ~ div{display:block;margin-top:1.1em;}[type="checkbox"]:checked + label{top:100%;}[type="checkbox"]:checked + label:before{content:'Table of contents ▲';}div#footnotes_div p{line-height:1;padding-bottom:0;padding-top:0;}div#footnotes_div ol{padding-top:0;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_display{display:none;}.red{color:red;}.center{text-align:center;margin-left:auto;margin-right:auto;}.left{text-align:left;margin-right:0 auto;}.right{text-align:right;margin-left:0 auto;}img{margin-top:0.55em;margin-bottom:0.27em;}div.leanpub{padding:0.83em 0.55em 1.11em 0;margin:0.55em 0 0 0.27em;overflow:auto;}div.leanpub_A{border:1px solid black;background-color:#f1f1f1;padding:0.55em;margin:1.11em 0 0.83em 0;}div.leanpub h3, div.leanpub_A h3{font-size:1.2em;padding:0;margin:0;}div.leanpub h4, div.leanpub_A h4{font-size:1.1em;padding:0.27em 0 0 0;margin:0;}div.leanpub h5, div.leanpub h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub_A h5, div.leanpub_A h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 1.11em 0.27em 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub img{float:left;padding:0;margin:0.55em 1.11em 0 0;clear:both;}div.leanpub tbody *{background-color:transparent;}div.leanpub p{padding:0.17em 0 0 0;margin:0;}span.leanpub_code{color:Red;}div.leanpub p{display:block;padding:0.44em 0 0 0;}div.leanpub > div{margin-left:2.27em;}.print_only{display:none;}
+html{-webkit-text-size-adjust:100%;}body{margin:0;}main{display:block;}h1{margin:0.67em 0;}hr{box-sizing:content-box;height:0;overflow:visible;}pre{font-family:monospace, monospace;}a{background-color:transparent;}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted;}b,strong{font-weight:bolder;}code,kbd,samp{font-family:monospace, monospace;font-size:1em;}small{font-size:80%;}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline;}sub{bottom:-0.25em;}sup{top:-0.5em;}img{border-style:none;}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0;}button,input{overflow:visible;}button,select{text-transform:none;}button,[type="button"],[type="reset"],[type="submit"]{-webkit-appearance:button;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner{border-style:none;padding:0;}button:-moz-focusring,[type="button"]:-moz-focusring,[type="reset"]:-moz-focusring,[type="submit"]:-moz-focusring{outline:1px dotted ButtonText;}fieldset{padding:0.35em 0.75em 0.625em;}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal;}progress{vertical-align:baseline;}textarea{overflow:auto;}[type="checkbox"],[type="radio"]{box-sizing:border-box;padding:0;}[type="number"]::-webkit-inner-spin-button,[type="number"]::-webkit-outer-spin-button{height:auto;}[type="search"]{-webkit-appearance:textfield;outline-offset:-2px;}[type="search"]::-webkit-search-decoration{-webkit-appearance:none;}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit;}details{display:block;}summary{display:list-item;}template{display:none;}[hidden]{display:none;}body{margin:0;font-family:Verdana, Arial, "Liberation Sans", sans-serif;background-color:#323232;font-size:16px;max-width:900px;padding:0.83em;color:#DDD;margin-left:auto;margin-right:auto;overflow-wrap:break-word;line-height:1.4;}h1,h2,h3,h4,h5,h6{color:hsl(39,97%,83%);padding-left:0;}h1,h2,h3,h4{margin-bottom:0.88em;}h1{font-size:1.5em;margin:0.27em 0 1.11em 0;}h1 > code,h2 > code,h3 > code,h4 > code,h5 > code,h6 > code{font-size:1em;background-color:inherit;}h2{font-size:1.35em;margin:0.55em 0 0.55em 0;padding-top:0.55em;border-bottom:1px solid Silver;}nav h2{font-size:1.20em;margin:0 0 0.75em 0;}h3{margin:0;margin-top:0.75em;font-size:1.25em;}h4{font-size:1.2em;margin:0;margin-top:0.75em;}h5{font-size:1.15em;margin:0;margin-top:0.60em;padding:0;}h6{font-size:1em;margin:0;margin-top:0.60em;padding:0;}hr{border:0;border-top:1px solid silver;}a{color:#A3A3FF;margin:0;padding:0;vertical-align:baseline;}a:visited{color:hsl(270,70%,85%);}a:visited code{color:hsl(270,70%,85%);}a.autoheader_anchor{text-decoration:none;}img{margin-top:0.55em;margin-bottom:0.27em;}ul{list-style-type:disc;}dd{padding-top:0.25em;}p.first_dd{padding-top:0.25em;}li > ul,li > ol{padding-bottom:0;}li{margin-left:1.38em;margin-bottom:0.5em;}ul > li{margin-left:1.5em;}ol > li{margin-left:2.5em;}li ul{margin-left:0.55em;}li ul{margin-left:0.27em;}li p{padding:1px 0 0 0;margin:0.55em 0 0.27em 0;}ul, ol{padding:0 0 0 1.5em;margin:0.5em -0.6em;}ul ul,ul ol,ol ol,ol ul{margin-top:0.5em;margin-left:-0.6em;}p{padding:0.6em 0 0 0;margin:0;}pre{position:relative;overflow:auto;padding:0.6em 0.5em;margin:0.55em 0 0.55em 0 !important;background-color:#1A1A1A;-moz-tab-size:4;tab-size:4;-o-tab-size:4;display:block;font-family:APLFont, monospace;-webkit-hyphens:none;-ms-hyphens:none;hyphens:none;border:1px solid silver;line-height:1;border-radius:5px;}pre > code{line-height:1.2;border:0;padding:0;margin:0;background-color:inherit;font-weight:normal;white-space:pre-wrap;}th code ,td code{color:#FFC266;background-color:inherit;padding:0.02em 0.3em;border-radius:5px;border:1px solid #737373;}a code{padding:0;font-size:1em;background-color:inherit;color:inherit;}nav code{background-color:inherit;font-weight:400;}mark{background-color:#ffd24d;color:#1a1a1a;}code{font-family:APLFont, monospace;color:#FFC266;background-color:#1A1A1A;line-height:1.4;white-space:nowrap;margin:0 0.2em 0 0.2em;padding:0.02em 0.3em;border-radius:5px;}tbody tr:nth-child(even){background-color:#3a3a3a;}tbody tr:nth-child(odd){background-color:#323232;}th{background-color:#4c4c4c;color:#DDD;}th, td{padding:0.3em 0.8em;font-weight:normal;color:#DDD;border-bottom:1px solid #474747;}table td + td{border-left:1px solid #474747;}table th + th{border-left:1px solid #474747;}table{margin:0.75em 0;border-collapse:collapse;font-family:APLFont;font-size:1em;line-height:1.0;border:1px solid #5a5a5a;}table a{color:#A3A3FF;}table a:visited{color:hsl(270,70%,85%);}thead th{color:#DDD;background-color:#4c4c4c;}td{color:#DDD;}tfoot td{color:#DDD;background-color:#4c4c4c;}li > table{margin:0.55em 0 0.55em 0;}tr{margin:1.11em;}blockquote{border-left:0.27em solid silver;padding:0 0.25em;margin:0.5em 0.25em 0.80em 0.5em;}blockquote p:first-child{padding-top:0;}blockquote p:last-child{padding-bottom:0;}blockquote p{padding:0.25em;}blockquote ul li{margin-left:1.38em;}blockquote ol li{margin-left:1.38em;}li > blockquote{margin-left:0;}nav{background-color:#4C4C4C;border:1px solid Silver;padding:0.55em;margin:0.50em 0 1em 0;margin-right:0;overflow:hidden;font-size:1em;}nav#main_nav{width:auto;}nav ul{list-style-type:None;margin:0 1em 0.11em 0;padding:0;}nav ul,nav ul{margin-left:2em;}nav > ul ul{margin-left:2em;}nav a{color:#EDEDED;}nav a:visited{color:#B0B0B0;}nav ul li{margin:0 0 0.16em 0;}nav li p{margin:0;padding:0;line-height:1;margin:0;padding:0;}nav li{line-height:1.5;padding:0;margin-top:0;margin-bottom:0;margin-left:2em;}nav p{font-weight:bold;font-size:1em;padding-top:0;margin-bottom:0.5em;}dl{margin-top:0.1em;margin-bottom:0.1em;}dt{margin-top:0.75em;margin-bottom:0.1em;font-weight:bold;}.toc-container{height:auto;margin:0;padding:0.5em 0.5em 0 0;}nav h2{font-size:1.5em;margin:0.27em 1em 0.27em 1em;}div.toc-container ul{margin-left:0.5em;margin-right:1em;padding-left:1em;}[type="checkbox"]{position:absolute;left:-9999px;}label{display:block;width:100%;height:1.1em;cursor:pointer;top:0;padding-left:1em;}div#footnotes_div p{line-height:1.2;padding-bottom:0;padding-top:0;}div#footnotes_div ol{padding-top:0;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.hide{display:none;}.red{color:red;}.center{text-align:center;margin-left:auto;margin-right:auto;}.left{text-align:left;margin-right:0;}.right{text-align:right;margin-left:0;}.print_only{display:none;}div.leanpub{padding:0.83em 0.55em 1.11em 0;margin:0.55em 0 0 0.27em;overflow:auto;display:grid;grid-template-columns:auto 1fr;grid-gap:10px;align-items:center;}div.leanpub p:first-child,div.leanpub h1:first-child,div.leanpub h2:first-child,div.leanpub h3:first-child,div.leanpub ul:first-child,div.leanpub ol:first-child{padding-top:0;}div.leanpub_A{border:1px solid silver;background-color:#3c3c3c;padding:0.55em;margin:1.11em 0 0.83em 0;color:#DDD;}div.leanpub h3,div.leanpub_A h3{font-size:1.2em;padding:0;margin:0;}div.leanpub h4,div.leanpub_A h4{font-size:1.1em;padding:0.27em 0 0 0;margin:0;}div.leanpub h5,div.leanpub h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub_A h5,div.leanpub_A h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub img{float:left;padding:0.5em;margin:0.5em 1em 0 0;clear:both;background-color:#CCCCFF;}div.leanpub tbody *{background-color:transparent;}div.leanpub p{padding:0.17em 0 0 0;margin:0;}span.leanpub_code{font-family:APLFont, monospace;color:#FFC266;background-color:#1A1A1A;padding:0.02em 0.3em;border-radius:5px;white-space:nowrap;}div.leanpub p{display:block;padding:0.44em 0 0 0;}div.leanpub > div{margin-left:3em;}pre[class*="language-"]{position:relative;margin:5px 0;padding:1.75em 0 1.75em 1em;}details summary{cursor:pointer;}details summary > *{display:inline;}div.accordion{border:1px solid silver;padding:0;margin:0.5em 0;background-color:#3c3c3c;}div.accordion > div{border:1px solid silver;padding:0.5em;margin:0 0;}div.accordion > div p,div.accordion > div ul,div.accordion > div ol,div.accordion > div img,div.accordion > div table{margin-block-end:0.1em;}div.collapsible{border:1px solid silver;padding:0.5em;margin:0.5em 0;background-color:#3c3c3c;}div.collapsible p,div.collapsible ul,div.collapsible ol,div.collapsible img,div.collapsible table{margin-block-end:0.1em;}ul.checkboxes{list-style:none;margin-left:0;padding-left:0em;}li{text-indent:0;padding-left:0;line-height:1.4;margin-left:4em;}ul.checkboxes > li::before{content:"☐ ";}ul.checkboxes > li.checked::before{content:"☒ ";}pre > button{position:absolute;top:5px;right:5px;font-size:0.8em;padding:0.15em;color:#DDD;background-color:#1A1A1A;border:1.25px solid #1A1A1A;border-top-left-radius:6px;border-top-right-radius:6px;border-bottom-right-radius:6px;border-bottom-left-radius:6px;}pre button:hover{cursor:pointer;color:#FFFFFF;}pre > button svg{background-color:transparent;padding:0;}#main_nav{position:relative;overflow:visible;}#main_nav h2{font-size:1.2em;margin:0;padding:0.5em 0.5em 0em 0.5em;border-bottom:0px solid Silver;}#toc-toggle{position:absolute;top:1.1em;right:1em;border-top-left-radius:6px;border-top-right-radius:6px;border-bottom-right-radius:6px;border-bottom-left-radius:6px;}#toc-list{margin:1em 1em 0.25em 0;}#toc-list.floating{position:absolute;left:0;right:0;top:100%;z-index:100;max-height:80vh;overflow:auto;margin:0;padding:0.5em 1em;box-sizing:border-box;background-color:#4C4C4C;border:1px solid Silver;border-radius:6px;box-shadow:0 6px 16px rgba(0, 0, 0, 0.45);}sup, sub{text-decoration:none;}svg{padding:0.5em;background-color:#CCCCFF;}div.leanpub > svg{padding:0;background-color:transparent;}div.leanpub > svg g{fill:#DDD;}@media (max-width:600px){table{display:block;overflow-x:auto;max-width:100%;}pre{overflow-x:auto;}}
 </style>
 <style media="print">
-@page{margin:25mm 20mm 25mm 20mm;}body{font-family:"Bookman Old Style", "Callisto MT", Bookman,"Goudy Old Style", Garamond, serif;font-size:9pt;line-height:1.2;}h1{font-size:170%;}h2{font-size:110%;}h3{font-size:110%;}h4{font-size:105%;}h5{font-size:100%;}h6{font-size:95%;}h1{margin:0 0 20pt 0;}h2{margin:15pt 0 3pt 0;}h3{margin:10pt 0 0pt 0;}h4{margin:10pt 0 0pt 0;}h5{margin:9pt 0 0pt 0;}h6{margin:9pt 0 0pt 0;}h1, h2, h3, h4, h5, h6{color:black;font-family:"Century Gothic", Verdana, "Sans";page-break-after:avoid;}h1 > code, h2 > code, h3 > code, h4 > code, h5 > code, h6 > code{font-size:100%;}h2{border-bottom:1pt solid Silver;padding-bottom:2pt;}.h_tag{page-break-after:avoid;break-after:avoid;}abbr[title]{border-bottom:0;text-decoration:none;}a{color:black;margin:0;padding:0;vertical-align:baseline;text-decoration:none;font-style:italic;}a.autoheader_anchor{text-decoration:none;font-style:normal;page-break-after:avoid;break-after:avoid;}ul{list-style-type:square;}ul, ol{padding:0;margin:0;}li > ul, ol{padding-bottom:0;}li{line-height:1.3;margin-left:13pt;margin-bottom:5pt;}ul > li{margin-left:25pt;}ol > li{margin-left:25pt;}li ul{margin-left:5pt;}li ul{margin-left:3pt;}li p{padding:1pt 0 0 0;margin:5pt 0 3pt 0;line-height:1.3;}p, ul, ol{line-height:1.3;padding:4pt 0 0 0;margin:0;color:black;}ul, ol{margin-top:0.75em;}pre{padding:3pt;margin:5pt 0;white-space:pre-wrap;background-color:#FAFAFA;border:1pt Silver solid;display:block;font-family:APLFont, monospace;page-break-inside:avoid;}pre code{background-color:#FAFAFA;color:Black;padding:0;margin:0 0 -6pt 0;line-height:1.1;border:0;white-space:pre-wrap;}code{font-family:APLFont, monospace;line-height:1.2;font-size:9pt;padding:3pt 1pt 3pt 1pt;color:#950000;padding:3pt 4pt 3pt 4pt;}tbody th, tfoot tr{background-color:#e6e6e6;}tbody tr:nth-child(even){background-color:#fafafa;}th{background-color:#F0F0F0;}th, td{padding:1pt 5pt;border:1px solid #E3E3E3;vertical-align:top;}table td + td{border-left:1px solid gray;}table th + th{border-left:1px solid gray;}table code{font-style:normal;padding-left:0;padding-right:0;}table{margin:1.5em 0;font-family:APLFont;font-size:9pt;padding:0;border:1pt solid silver;border-collapse:collapse;}li > table{margin:10pt 0 10pt 0;}tr{margin:20pt;}th{font-weight:bold;}tfoot td{font-weight:bold;}blockquote{border-left:5pt solid silver;padding-left:5pt;margin:8pt 3pt 8pt 8pt;}nav{background-color:#f8f8f8;border:1pt solid Gray;width:auto;float:right;padding:5pt 5pt 5pt 0;margin:5pt 0 5pt 5pt;page-break-inside:avoid;break-inside:avoid;clear:both;overflow:hidden;}nav *{font-size:75%;}nav ul{list-style-type:none;margin:0 0 2pt 0;padding:0;}nav ul li{margin-bottom:0;}nav li p{margin:0;padding:0;line-height:1;margin:0;padding:0;}nav li{font-size:9pt;line-height:1;padding:0;margin-top:0;margin-bottom:0;margin-left:8pt;}dl{margin-top:0;margin-bottom:10pt;}dt{margin-top:10pt;margin-bottom:0;font-weight:800;page-break-inside:avoid;}dd{margin-top:2pt;}label#hide_toc_label{font-size:65%;}.toc-container{position:relative;height:auto;margin-top:2pt;background-color:inherit;}.toc-container h3{margin:0 0 2pt 7pt;}[type="checkbox"]{display:none;}label{display:block;width:100%;height:1.1em;top:0;padding-left:10pt;}label:before{content:'Table of contents';font-weight:bold;font-size:140%;padding-bottom:10pt;}a.external_link::before{content:" 🌎";}a.bookmark_link::before{content:" ➯";}a.mailto_link::before{content:" ✉"}nav a.bookmark_link{font-style:normal;}nav p{margin-left:10pt;font-weight:bold;font-size:9pt;}nav a{font-style:normal;}nav a.bookmark_link::before{content:"";}div#footnotes_div a::before{content:"";}div#footnotes_div a{font-style:normal;}div#footnotes_div{page-break-inside:avoid;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_print{display:none;}.red{color:red;}.center{text-align:center;margin:0 auto;}.left{text-align:left;margin-right:0 auto;}.right{text-align:right;margin-left:0 auto;}.avoid_page_break{page-break-inside:avoid;}.page_break_before{page-break-before:always;}div.leanpub{margin:10pt 0 10pt 8pt;page-break-inside:avoid;}div.leanpub_A{border:1pt solid black;background-color:#f9f9f9;padding:5pt;margin:10pt 0 10pt 0;page-break-inside:avoid;}div.leanpub h3, div.leanpub_A h3{font-size:1.2em;padding:3pt 0 0 0;margin:0;}div.leanpub h4, div.leanpub_A h4{font-size:1.1em;padding:3pt 0 0 0;margin:0;}div.leanpub h5, div.leanpub h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub_A h5, div.leanpub_A h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 10pt 2pt 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub > div > h1:first-child{padding-top:5pt;}div.leanpub img{float:left;padding:0;margin:5pt 10pt 0 0;clear:both;}div.leanpub p{padding:3pt 0 0 0;margin:0;}span.leanpub_code{font-weight:bold;}div.leanpub p{display:block;padding:8pt 0 0 0;}div.leanpub > div{margin-left:35pt;}sup{font-size:0.75em;line-height:0;position:relative;vertical-align:baseline;top:-0.4em;}
+@page{margin:25mm 20mm 25mm 20mm;}body{font-family:Verdana, Arial, "Liberation Sans", sans-serif;font-size:10pt;line-height:1.2;}h1{font-size:150%;}h2{font-size:124%;}h3{font-size:124%;}h4{font-size:116%;}h5{font-size:108%;}h6{font-size:100%;}nav h2{font-size:1em;}h1{margin:0 0 20pt 0;}h2{margin:15pt 0 3pt 0;}h3{margin:10pt 0 0pt 0;}h4{margin:10pt 0 0pt 0;}h5{margin:9pt 0 0pt 0;}h6{margin:9pt 0 0pt 0;}h1,h2,h3,h4,h5,h6{color:black;font-family:"Arial", "Sans";page-break-after:avoid;}h1 > code,h2 > code,h3 > code,h4 > code,h5 > code,h6 > code{font-size:100%;}h2{border-bottom:1pt solid Silver;padding-bottom:2pt;}.h_tag{page-break-after:avoid;break-after:avoid;}abbr[title]{border-bottom:0;text-decoration:none;}a{color:black;margin:0;padding:0;vertical-align:baseline;text-decoration:none;font-style:italic;}a.autoheader_anchor{text-decoration:none;font-style:normal;page-break-after:avoid;break-after:avoid;}ul{list-style-type:square;}ul, ol{padding:0;margin:0;margin-top:10pt;}li > ul,li > ol{padding-bottom:0;padding-top:0;}li{line-height:1.3;margin:2pt 5pt 2pt 13pt;}ul > li, ol > li{margin:0 0 0 15pt;}li ul{margin-left:5pt;}li ul,li ol{margin:0 3pt 0 3pt;}li p{padding:0;margin:2pt 0;line-height:1.3;}p,ul,ol{line-height:1.2;padding:3pt 0 0 0;margin:0;color:black;}ul,ol{margin-top:0;}pre{padding:3pt 6pt;margin:5pt 0;white-space:pre-wrap;background-color:#FAFAFA;border:1pt Silver solid;display:block;font-family:APLFont, monospace;page-break-inside:avoid;overflow:hidden;line-height:1;}pre code{background-color:#FAFAFA;color:Black;padding:0;margin:0;border:0;white-space:pre-wrap;overflow:hidden;}mark{background-color:transparent;font-weight:bold;font-style:italic;}code{font-family:APLFont, monospace;line-height:1.2;font-size:1em;color:black;padding:0 2pt;border:1pt solid silver;white-space:nowrap;margin:0 0.2em 0 0.2em;border-radius:5px;}nav code{font-size:0.9em;}table td + td{border-left:1pt solid silver;}table th + th{border-left:1pt solid silver;}th, td{padding:1pt 5pt;border:1pt solid silver;vertical-align:top;}table code{font-style:normal;padding-left:0;padding-right:0;}table{margin:0.75em 0;font-family:APLFont;font-size:1em;padding:0;border:1pt solid silver;border-collapse:collapse;}li > table{margin:10pt 0 10pt 0;}tr{margin:20pt;}th{font-weight:bold;}tfoot td{font-weight:bold;}tbody tr:nth-child(even) td,thead tr th{border-bottom:1pt solid #949494;}blockquote{border-left:5pt solid silver;padding-left:5pt;margin:8pt 3pt 8pt 8pt;margin:0.5em 0.2em 0.5em 0.5em;}blockquote p{padding:0 0.25em;}nav{background-color:#f8f8f8;border:1pt solid Gray;width:auto;padding:5pt 5pt 5pt 0;margin:5pt 0;overflow:hidden;}nav ul{list-style-type:none;margin:6pt 0 3pt 0;padding:0;}nav ul li{margin-top:3pt;margin-bottom:3pt;}nav li p{margin:0;padding:0;line-height:1;margin:0;padding:0;}nav li{line-height:1;padding:0;margin-top:0;margin-bottom:0;margin-left:8pt;}dl{margin-top:0;margin-bottom:10pt;}dt{margin-top:10pt;margin-bottom:0;font-weight:800;page-break-inside:avoid;}dd{margin-top:2pt;}label#hide_toc_label{font-size:65%;}.toc-container{background-color:inherit;}.toc-container h3{margin:0 0 2pt 7pt;}[type="checkbox"]{display:none;}label{display:block;width:100%;height:1.1em;top:0;padding-left:10pt;}a.external_link::before{content:" 🔗\FE0E\0020";}a.bookmark_link::before{content:" ➯ ";}a.mailto_link::before{content:" ✉ "}nav a.bookmark_link{font-style:normal;}nav p{margin-left:10pt;font-weight:bold;font-size:0.85em;}nav a{font-style:normal;}nav a.bookmark_link::before{content:"";}div#footnotes_div a::before{content:"";}div#footnotes_div a{font-style:normal;}div#footnotes_div{page-break-inside:avoid;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_print{display:none;}.print{display:block;}.red{color:red;}.center{text-align:center;margin:0 auto;}.left{text-align:left;margin-right:0;}.right{text-align:right;margin-left:0;}.avoid_page_break{page-break-inside:avoid;}.page_break_before{page-break-before:always;}div.leanpub{margin:10pt 0 10pt 8pt;page-break-inside:avoid;display:grid;grid-template-columns:auto 1fr;grid-gap:10pt;align-items:center;}div.leanpub_A{border:1pt solid black;background-color:#f9f9f9;padding:5pt;margin:10pt 0 10pt 0;page-break-inside:avoid;}div.leanpub h3,div.leanpub_A h3{font-size:1.2em;padding:3pt 0 0 0;margin:0;}div.leanpub h4,div.leanpub_A h4{font-size:1.1em;padding:3pt 0 0 0;margin:0;}div.leanpub h5,div.leanpub h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub_A h5,div.leanpub_A h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 10pt 2pt 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub > div > h1:first-child{padding-top:5pt;}div.leanpub img{float:left;padding:0;margin:5pt 10pt 0 0;clear:both;}span.leanpub_code{font-family:APLFont, monospace;font-weight:normal;color:black;padding:0 2pt;border:1pt solid silver;border-radius:5px;white-space:nowrap;}div.leanpub p{display:block;padding:3pt 0 0 0;margin:0;}div.leanpub p:first-child,div.leanpub h1:first-child,div.leanpub h2:first-child,div.leanpub h3:first-child,div.leanpub ul:first-child,div.leanpub ol:first-child{padding-top:0;}div.leanpub > div{margin-left:35pt;}sup{font-size:0.75em;line-height:0;position:relative;vertical-align:baseline;top:-0.4em;}pre[class*="language-"]{position:relative;margin:5pt 0;padding:1.75rem 0 1.75rem 1rem;}pre[class*="language-"] button{position:absolute;top:5pt;right:5pt;}div.accordion{padding:0;margin:0.5em 0;}div.accordion > div{border:1pt solid silver;padding:0.5em;margin:0 0;}div.accordion > div p,div.accordion > div ul,div.accordion > div ol,div.accordion > div img,div.accordion > div table{margin-block-end:0.1em;}summary{display:block;}summary::before{content:"\25BE ";}div.collapsible{border:1pt solid silver;padding:0.5em;margin:0.5em 0;}div.collapsible p,div.collapsible ul,div.collapsible ol,div.collapsible img,div.collapsible table{margin-block-end:0.1em;}ul.checkboxes{list-style:none;margin-left:-2rem;padding-left:1.5rem;}li{padding-left:0;text-indent:0;}ul.checkboxes > li::before{content:"☐ ";}ul.checkboxes > li.checked::before{content:"☒ ";}ul.checkboxes > li{margin-bottom:1pt;}pre > button{display:none;}#toc-toggle{display:none;}#toc-list{display:block !important;}#main_nav h2{margin:0;padding:0.5em 1em;border-bottom:1pt solid silver;}
 </style>
-<meta name="author" content="kai">
+
 </head>
 <body>
 <div class="h_tag">
-<a href="#SMTP-Help" id="SMTP-Help" class="autoheader_anchor">
+<a href="#smtp-help" id="smtp-help" class="autoheader_anchor">
 <h1 data-id="SMTP-Help"><code>SMTP</code> Help!</h1>
 </a>
 </div>
 <div class="h_tag">
-<a href="#Overview" id="Overview" class="autoheader_anchor">
+<a href="#overview" id="overview" class="autoheader_anchor">
 <h2 data-id="Overview">1. Overview</h2>
 </a>
 </div>
-<p>Sending emails from APL code (or any code) is, thanks to the spammers, surprisingly difficult.</p>
-<p>However, there is a solution: the <code>SMTP</code> package from the Tatin server. It works out of the box; the README.md document carries information for how to send yourself an email with a single command after loading the package.</p>
-<div class="leanpub_A">
-<h3>It might not work</h3>
-<p>A few users have reported problems when trying to use <code>SendEmailExample</code> or running the test cases. It appears that Google has some AI in place that tries to figure out when somebody is using the credentials without actually being entitled to do so, and that results in stuff not working, and there is not much we can do.</p>
-<p>If this affects you then we suggest that you create your own Email account and use that; see “Using smtp.google.com yourself” below.</p>
-</div>
-
+<p><code>SMTP</code> sends emails from APL code through an SMTP server of your choice: plain text or HTML, with or without attachments, with any Unicode characters in subject and body.</p>
+<p>You need an account with an SMTP server (also called a mail submission server) to send email. <code>SMTP</code> does not come with one: the shared Gmail account that earlier versions used for <code>SendEmailExample</code> and the test cases no longer exists. Such an approach won't work for long because Google will sooner or later mark it as a source of spam emails and deactivate it.</p>
 <div class="h_tag">
-<a href="#User-Guide" id="User-Guide" class="autoheader_anchor">
+<a href="#user-guide" id="user-guide" class="autoheader_anchor">
 <h2 data-id="User-Guide">2. User Guide</h2>
 </a>
 </div>
 <div class="h_tag">
-<a href="#Preconditions" id="Preconditions" class="autoheader_anchor">
+<a href="#preconditions" id="preconditions" class="autoheader_anchor">
 <h3 data-id="Preconditions">2.1. Preconditions</h3>
 </a>
 </div>
-<p>You are free to use any public SMTP server of course, but in the function <code>SendEmailExample</code> as well as in its test cases <code>SMTP</code> uses Google's SMTP server <code>https://smtp.google.com</code>.</p>
+<p>You need:</p>
+<ul>
+<li>The host name of an SMTP server, for example <code>smtp.gmail.com</code>. That is a host name, not a URL.</li>
+<li>A user ID and a password for that server, unless it is a relay that does not ask for them. Many providers do not accept your normal password here but ask you to create an “app password” or “API key” for it.</li>
+<li>A server that offers TLS from the first byte (usually on port 465), STARTTLS (usually on port 587), or, in a network you trust, an unencrypted connection (usually on port 25). Since version 4.0 STARTTLS is supported.</li>
+</ul>
+<p>The package runs on Windows, Linux and, sine 4.0, Mac os.</p>
 <div class="h_tag">
-<a href="#Send-an-email-out-of-the-box" id="Send-an-email-out-of-the-box" class="autoheader_anchor">
-<h3 data-id="Send-an-email-out-of-the-box">2.2. Send an email out of the box</h3>
+<a href="#where-to-get-credentials" id="where-to-get-credentials" class="autoheader_anchor">
+<h3 data-id="Where-to-get-credentials">2.2. Where to get credentials</h3>
 </a>
 </div>
-<p>You can use the <code>SendEmailExample</code> function in order to send emails out of the box:</p>
-<pre><code>   SMTP.SendEmailExample 'john.doe@whatever.com'</code></pre>
-<p>That will send a simple test email to the address provided.</p>
-<p>You may add one or more files as attachments:</p>
-<pre><code>   ('my.txt' 'foo.htm') SMTP.SendEmailExample 'john.doe@whatever.com'</code></pre>
-<p>This uses hard-coded credentials. The email address is only suitable for tests, don't use it for anything else! Be aware that the credentials might well change in case somebody abuses this, or the email address might disappear altogether.</p>
+<p>Any provider that offers SMTP on port 465 or 587 works. Gmail is one: with 2-Step Verification switched on for a Google account, you can create an app password for it in the account's security settings, and use <code>smtp.gmail.com</code> with the email address as <code>Userid</code> and the app password as <code>Password</code>, either with <code>Secure</code> 1 (port 465) or with <code>Secure</code> 2 (port 587). Google changes its user interface from time to time, so search Google's help for “app passwords” when the settings look different.</p>
+<p>Services made for sending email from applications, Postmark for example, usually offer STARTTLS on port 587, so they need <code>Secure</code> 2.</p>
+<p>Postmark rebuilds every email it receives. Among other things it replaces the Message-ID, and an HTML file attached to a plain-text email may be shown as the body of the email.</p>
+<p>Whatever account you use: <strong>do not put its password into a file that is under version control</strong>, and do not hard-code it into code you distribute. Anybody who finds it can send email in your name, and the provider is likely to block the account when the account is misused..</p>
 <div class="h_tag">
-<a href="#Using-smtpgooglecom-yourself" id="Using-smtpgooglecom-yourself" class="autoheader_anchor">
-<h3 data-id="Using-smtpgooglecom-yourself">2.3. Using smtp.google.com yourself</h3>
+<a href="#send-a-test-email" id="send-a-test-email" class="autoheader_anchor">
+<h3 data-id="Send-a-test-email">2.3. Send a test email</h3>
 </a>
 </div>
-<p>It's easy enough to take advantage of smtp.google.com youself. The first thing you need is a Gmail address.</p>
-<p>We suggest to create a new one because that way you don't need to worry too much about safety. The worst thing that can happen is that you lose that GMail address. Well, just create a new one then.</p>
-<p>Of course this implies that you should not use such an email address for anything remotely confidential, but for sending, say, a crash notification it's absolutely fine.</p>
-<p>However, just creating the email address is not enough: you also need to allow access in a way that Google considers unsafe, which is the reason why it is not active by default.</p>
-<p>In order to enable it follow these steps:</p>
-<ol start="1">
-<li>Log on</li>
-<li>Select “Setting” → “See all setting”</li>
-<li>Go to the tab “Accounts and Import”</li>
-<li>Under “Change account settings” click “Other Google Account settings”</li>
-<li>On the left click “Security”</li>
-<li>Make sure that 2FA (two-factor authentication) is active because this is a requirements for the next step to be available.</li>
-<li>In the section “Signing in to Google” there is an option “App password” available</li>
-<li>From the “Select app” drop-down select “mail”</li>
-<li>From the “Select Device” drop-down select “Other (custom name)” and enter something meaningful, like “MyTatinServer”</li>
-<li>Click “Generate”</li>
-</ol>
-<p>A dialog box opens with a 16-character password. Make sure to copy this password into the INI file of your Tatin server in the <code>[EMAIL]</code> section and you are ready to go.</p>
-<div class="leanpub_A">
-<h3>Less secure app access</h3>
-<p>In the past it was possible to allow Apps access via the “Less secure Apps” option. This is not available anymore since March 2022.</p>
-<p>The reason is that somebody had full access to the Google account when logging on via this mechanism.</p>
-</div>
-
-<p><strong>Note that this is a valid description as of 2021-09.</strong> It might well change, and this recipe is not going to be updated. However, you should be able to find your way as long as the general machanism is still working.</p>
-<div class="leanpub_A">
-<h3>Create your own GMail address for SMTP</h3>
-<ol start="1">
-<li>When being logged on to your Gmail account, click on the avatar symbol at the top right corner.
-<p>A dialog box pops up.</p></li>
-<li>Select “Manage your Google account”.
-<p>The “Google account” page appears.</p></li>
-<li>Click on “Security” on the left site.
-<p>The “Security” page appears,</p></li>
-<li>Make sure the 2-Step Verification in the “Signing in to Google” section is ative; without this being active you cannot carry out the next step.</li>
-<li>Select “App passwords”, also in the “Signing in to Google” section.</li>
-<li>You will be prompted for you password (again).
-<p>The “App password” page pops up.</p></li>
-<li>Click on “Select app” and select “Other (custom name)” from the selection list.</li>
-<li>Enter an app name. This name is not really used for anything, its purpose is tell you what this is all about.
-<p>Don't forget that you will probably forget why you do right now what you do, so enter something that tells you enough to jog your memory in a distant future.</p></li>
-<li>Enter a device name. Same consideration as for topic number 8 applies here.</li>
-<li>Finally you get the “generated app password” page with the password — job done.</li>
-</ol>
-</div>
-
+<p><code>SendEmailExample</code> sends a test email with your own credentials:</p>
+<pre tabindex="0"><code>      cp←⎕NEW SMTP.ConnectionParameters
+      cp.Server←'smtp.gmail.com'
+      cp.Userid←'me@gmail.com'
+      cp.Password←'abcdefghijklmnop'
+      cp SMTP.SendEmailExample 'john.doe@whatever.com'
+Email was sent successfully</code></pre>
+<p>To attach files, add their names after the email address:</p>
+<pre tabindex="0"><code>      cp SMTP.SendEmailExample 'john.doe@whatever.com' 'my.txt' 'foo.htm'</code></pre>
+<p>The email is sent from <code>Userid</code>. When something goes wrong the result says so and carries the server's answer, for example:</p>
+<pre tabindex="0"><code>Failed with rc=1; 535 5.7.8 Authentication credentials invalid</code></pre>
 <div class="h_tag">
-<a href="#Usage" id="Usage" class="autoheader_anchor">
+<a href="#usage" id="usage" class="autoheader_anchor">
 <h3 data-id="Usage">2.4. Usage</h3>
 </a>
 </div>
 <p>Steps to send an email:</p>
 <ol start="1">
 <li>Create an instance of the <code>ConnectionParameters</code> class.</li>
-<li>Make amendments according to your needs.</li>
-<li>Create an instance of the <code>Connection</code> class by providing the instance of the <code>ConnectionParms</code> class.</li>
+<li>Set at least <code>Server</code>, plus <code>Userid</code> and <code>Password</code> if the server wants you to log on. Set <code>Secure</code> if the default, TLS from the first byte, is not right for your server; <code>Port</code> follows <code>Secure</code> unless you set it yourself.</li>
+<li>Create an instance of the <code>Connection</code> class by providing the instance of the <code>ConnectionParameters</code> class.</li>
 <li>Create an instance of the <code>MailParameters</code> class.</li>
-<li>Make amendments according to your needs.</li>
+<li>Set at least <code>To</code>, <code>Subject</code> and <code>Body</code>.</li>
 <li>Optionally add attachments.
-<p>This can be done by calling the <code>AddAttachment</code> method of the instance of the <code>MailParameters</code> class. In case no instance of the <code>AddAttachment</code> is passed as argument to <code>AddAttachment</code> it will internally create one from the argument.</p>
+<p>This can be done by calling the <code>AddAttachment</code> method of the instance of the <code>MailParameters</code> class. In case no instance of the <code>Attachment</code> class is passed as argument to <code>AddAttachment</code> it will internally create one from the argument.</p>
 <p><code>AddAttachment</code> accepts three different arguments:</p>
 <ul>
-<li>The attachment's filename. This is particularly useful under Windows because the <code>Attachment</code> class will work out the appropriate MIME type according to the extension.</li>
-<li>The attachment's filename and its MIME type as two text vectors. Use this in case there is no extension.</li>
+<li>The attachment's filename. The <code>Attachment</code> class works out the MIME type from the extension.</li>
+<li>The attachment's filename and its MIME type as two text vectors. Use this in case there is no extension, or an unusual one.</li>
 <li>An instance of the <code>Attachment</code> class.</li>
 </ul></li>
-<li>Call the <code>Send</code> method of the instance of the <code>Connection</code> class and pass the instance of the <code>MailParameters</code> class as an argument. This method will send the email.</li>
+<li>Call the <code>Send</code> method of the instance of the <code>Connection</code> class and pass the instance of the <code>MailParameters</code> class as an argument. This method will send the email; see “The result of <code>Send</code>” below.</li>
 </ol>
+<p>Example:</p>
+<pre tabindex="0"><code>      cp←⎕NEW SMTP.ConnectionParameters
+      cp.(Server Userid Password)←'smtp.gmail.com' 'me@gmail.com' 'abcdefghijklmnop'
+      myConnection←⎕NEW SMTP.Connection(,⊂cp)
+      mp←⎕NEW SMTP.MailParameters
+      mp.To←'john.doe@whatever.com'
+      mp.Subject←'Crash report'
+      mp.Body←'The application crashed.' 'See the attached report.'
+      mp.AddAttachment 'C:\Temp\CrashReport.html'
+      (rc msg log)←myConnection.Send mp</code></pre>
 <p>Notes:</p>
 <ul>
-<li>When properties of the classes <code>ConnectionParameters</code>, <code>MailParameters</code> and <code>Attachment</code> are set or changed they are checked straight away, so the user will be told immediately when she did something wrong.</li>
+<li>When properties of the classes <code>ConnectionParameters</code>, <code>MailParameters</code> and <code>Attachment</code> are set or changed they are checked straight away, so you are told immediately when something is wrong.</li>
 <li>Both classes <code>ConnectionParameters</code> and <code>MailParameters</code> offer a method <code>PerformChecks</code> which makes sure that all required properties have reasonable values, and that the setting of the properties is consistent.
 <p>You don't have to call these methods because <code>SMTP</code> will do this anyway, but you may if you wish.</p></li>
+<li>A connection stays open after <code>Send</code>, so you can send several emails through the same instance of <code>Connection</code>. It is closed when the instance is deleted, or when you call <code>Logoff</code>. Servers close a connection that has not been used for a few minutes; the next <code>Send</code> then connects and logs on again.</li>
+<li>Line breaks (CR or LF) are refused in every property that ends up in a header line or an SMTP command (<code>To</code>, <code>CC</code>, <code>BCC</code>, <code>From</code>, <code>Subject</code>, <code>Server</code>, <code>Userid</code>, <code>Domain</code>, <code>Org</code>, <code>ReplyTo</code>, <code>XMailer</code>). Otherwise text from an untrusted source could add headers or recipients.</li>
+<li>Lines in the body that start with a dot are sent with an extra dot, as SMTP requires; the receiving server removes it again. You don't need to do anything about it.</li>
+<li>Every email gets a “Message-ID” header with the domain of the sender's address.</li>
+<li>The server's certificate is validated, see <code>TLSFlags</code>.</li>
 </ul>
 <div class="h_tag">
-<a href="#Reference" id="Reference" class="autoheader_anchor">
+<a href="#the-result-of-send" id="the-result-of-send" class="autoheader_anchor">
+<h3 data-id="The-result-of-Send">2.5. The result of <code>Send</code></h3>
+</a>
+</div>
+<p><code>Connection.Send</code> returns a vector of three items: <code>(rc msg log)</code>.</p>
+<p><code>rc</code> is one of:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"> rc  </th>
+<th style="text-align: left;"> Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>The server accepted the email.</td>
+</tr>
+<tr>
+<td style="text-align: right;">¯1</td>
+<td>Nothing was sent: a parameter is missing or invalid, an address is not valid, an attachment could not be read, no connection to the server could be established (the server's certificate could not be validated, for example), the server does not offer STARTTLS although <code>Secure</code> is 2, or the server offers neither AUTH LOGIN nor AUTH PLAIN.</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>The server refused something. A code of 555 means that <code>SMTP</code> itself ran into a problem during the dialogue with the server, for example a timeout.</td>
+</tr>
+</tbody>
+</table>
+<p><code>msg</code> is empty for success. Otherwise it says what went wrong; for <code>rc=1</code> it is the server's answer, starting with the three-digit SMTP code.</p>
+<p><code>log</code> holds the server's answers to the <code>RCPT TO</code> commands, one per recipient (<code>To</code>, <code>CC</code> and <code>BCC</code>), plus the answer to <code>RSET</code> when sending failed after the first recipient.</p>
+<div class="h_tag">
+<a href="#reference" id="reference" class="autoheader_anchor">
 <h2 data-id="Reference">3. Reference</h2>
 </a>
 </div>
 <div class="h_tag">
-<a href="#The-ConnectionParameters-class" id="The-ConnectionParameters-class" class="autoheader_anchor">
+<a href="#the-connectionparameters-class" id="the-connectionparameters-class" class="autoheader_anchor">
 <h3 data-id="The-ConnectionParameters-class">3.1. The “ConnectionParameters” class</h3>
 </a>
 </div>
 <p>An instance of this class must be passed as argument to <code>⎕NEW Connection</code>.</p>
 <div class="h_tag">
-<a href="#Server" id="Server" class="autoheader_anchor">
+<a href="#server" id="server" class="autoheader_anchor">
 <h4 data-id="Server">3.1.1. Server</h4>
 </a>
 </div>
-<p>Server address (something like “smtp.google.com”)</p>
+<p>Host name or IP address of the SMTP server, for example <code>smtp.gmail.com</code>.</p>
 <div class="h_tag">
-<a href="#Password" id="Password" class="autoheader_anchor">
+<a href="#password" id="password" class="autoheader_anchor">
 <h4 data-id="Password">3.1.2. Password</h4>
 </a>
 </div>
-<p>Optional password (if server requires authentication)</p>
+<p>The password for <code>Userid</code>. It may contain any Unicode character; it is sent as UTF-8.</p>
+<p>Without a password <code>SMTP</code> does not authenticate at all. That is what a relay in an internal network usually expects.</p>
+<p>With <code>Secure</code> 0 the password would travel unencrypted (base64-encoded only), so <code>SMTP</code> refuses that unless <code>AllowPlainTextAuth</code> is 1.</p>
 <div class="h_tag">
-<a href="#Userid" id="Userid" class="autoheader_anchor">
+<a href="#userid" id="userid" class="autoheader_anchor">
 <h4 data-id="Userid">3.1.3. Userid</h4>
 </a>
 </div>
-<p>Used for authentication (defaults to <code>From</code>)</p>
+<p>The user ID for logging on to the server, often an email address. Required when a password is set. An empty <code>MailParameters.From</code> defaults to <code>Userid</code>.</p>
 <div class="h_tag">
-<a href="#Secure" id="Secure" class="autoheader_anchor">
+<a href="#secure" id="secure" class="autoheader_anchor">
 <h4 data-id="Secure">3.1.4. Secure</h4>
 </a>
 </div>
 <table>
+<thead>
+<tr>
+<th style="text-align: right;"> Value </th>
+<th style="text-align: left;"> Meaning                                  </th>
+<th style="text-align: right;"> Usual port</th>
+</tr>
+</thead>
 <tbody>
 <tr>
-<td style="text-align: right;">1</td>
-<td>SSL/TLS</td>
+<td style="text-align: right;">0</td>
+<td>Not encrypted</td>
+<td style="text-align: right;">25</td>
 </tr>
 <tr>
-<td style="text-align: right;">0</td>
-<td>not secure</td>
+<td style="text-align: right;">1</td>
+<td>TLS from the first byte (default)</td>
+<td style="text-align: right;">465</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>STARTTLS: TLS after an unencrypted start</td>
+<td style="text-align: right;">587</td>
 </tr>
 </tbody>
 </table>
+<p>With 2, a server that does not offer STARTTLS is an error: <code>SMTP</code> never falls back to an unencrypted connection, because anybody able to remove the STARTTLS line from the server's response would then get the password.</p>
+<p>Use 0 only for a server in a network you trust; see also <code>AllowPlainTextAuth</code>.</p>
 <div class="h_tag">
-<a href="#Port" id="Port" class="autoheader_anchor">
+<a href="#port" id="port" class="autoheader_anchor">
 <h4 data-id="Port">3.1.5. Port</h4>
 </a>
 </div>
-<p>Defaults to 465</p>
+<p>As long as it is not set, it follows <code>Secure</code>: 25 for 0, 465 for 1 and 587 for 2.</p>
 <div class="h_tag">
-<a href="#Domain" id="Domain" class="autoheader_anchor">
+<a href="#domain" id="domain" class="autoheader_anchor">
 <h4 data-id="Domain">3.1.6. Domain</h4>
 </a>
 </div>
-<p>Fully qualified domain name for logging on with <code>Userid</code> and <code>Password</code></p>
+<p>The client's domain, sent to the server with the <code>EHLO</code> command. As long as it is not set, it is the part of <code>Userid</code> after the @, and it follows later changes of <code>Userid</code>. Without a <code>Userid</code>, set <code>Domain</code> yourself.</p>
 <div class="h_tag">
-<a href="#Org" id="Org" class="autoheader_anchor">
-<h4 data-id="Org">3.1.7. Org</h4>
+<a href="#org" id="org" class="autoheader_anchor">
+<h4 data-id="Org">Org</h4>
 </a>
 </div>
-<p>Optional organization</p>
+<p>Optional: the content of the “Organization” header. Any Unicode character is fine. <code>MailParameters.Org</code> overrides it for a single email.</p>
 <div class="h_tag">
-<a href="#ReplyTo" id="ReplyTo" class="autoheader_anchor">
-<h4 data-id="ReplyTo">3.1.8. ReplyTo</h4>
+<a href="#replyto" id="replyto" class="autoheader_anchor">
+<h4 data-id="ReplyTo">ReplyTo</h4>
 </a>
 </div>
-<p>Optional reply to email address</p>
+<p>Optional: the content of the “Reply-To” header: an email address, optionally with a display name, as described for <code>MailParameters</code>. <code>MailParameters.ReplyTo</code> overrides it for a single email.</p>
 <div class="h_tag">
-<a href="#XMailer" id="XMailer" class="autoheader_anchor">
+<a href="#xmailer" id="xmailer" class="autoheader_anchor">
 <h4 data-id="XMailer">3.1.9. XMailer</h4>
 </a>
 </div>
-<p>Carries the text vector "Dyalog SMTP Client {versionNumber}`</p>
+<p>The content of the “X-Mailer” header. Defaults to “APLTeam SMTP Client” followed by the version number of the package, if available.</p>
 <div class="h_tag">
-<a href="#TLSFlags" id="TLSFlags" class="autoheader_anchor">
+<a href="#tlsflags" id="tlsflags" class="autoheader_anchor">
 <h4 data-id="TLSFlags">3.1.10. TLSFlags</h4>
 </a>
 </div>
-<p>Defaults to 32 which stand for: accept server certificate without validating.</p>
-<p>See Conga User Guide Appendix C.</p>
+<p>Certificate validation flags for Conga, see the Conga User Guide, Appendix C. The flags may be added together.</p>
+<p>The default is 0: the server certificate is validated fully. It must be issued by a certificate authority the machine trusts, be valid at the moment, and be issued for the host name in <code>Server</code>. On Windows, Conga uses the certificate store of the operating system for that.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"> Flag </th>
+<th style="text-align: left;"> Accepts a certificate even if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>its issuer is unknown, for example a self-signed one or one issued by an internal certificate authority</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>it was signed by a certificate that is not a certificate authority</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>it is not valid yet</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>it has expired</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>it was issued for another host name, for example when <code>Server</code> is an IP address</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td>anything: the certificate is not checked at all</td>
+</tr>
+</tbody>
+</table>
+<p>With 32 the connection is still encrypted, but nothing makes sure that the other end really is the server you asked for, so anybody able to intercept the connection could read the password. For a server in your own network with a certificate from an internal certificate authority, 1 is usually enough.</p>
 <div class="h_tag">
-<a href="#The-MailParameters-class" id="The-MailParameters-class" class="autoheader_anchor">
+<a href="#allowplaintextauth" id="allowplaintextauth" class="autoheader_anchor">
+<h4 data-id="AllowPlainTextAuth">3.1.11. AllowPlainTextAuth</h4>
+</a>
+</div>
+<p>0 (default) or 1. With <code>Secure</code> 0 a password is sent only when this is 1, because it travels unencrypted then.</p>
+<div class="h_tag">
+<a href="#performchecks" id="performchecks" class="autoheader_anchor">
+<h4 data-id="PerformChecks">PerformChecks</h4>
+</a>
+</div>
+<p>A method that returns an empty vector when the parameters are complete and consistent, and a message saying what is wrong otherwise.</p>
+<div class="h_tag">
+<a href="#the-mailparameters-class" id="the-mailparameters-class" class="autoheader_anchor">
 <h3 data-id="The-MailParameters-class">3.2. The “MailParameters” class</h3>
 </a>
 </div>
 <p>An instance of this class must be passed as argument to the instance method <code>Send</code> of the <code>Connection</code> class.</p>
+<p>An address in <code>To</code>, <code>CC</code>, <code>BCC</code> or <code>From</code> may carry a display name, for example <code>'John Doe &lt;a href="mailto:john.doe@whatever.com" class="mailto_link"&gt;john.doe@whatever.com&lt;/a&gt;'</code>. The display name may contain any Unicode character; it is encoded as required (RFC 2047). The email address itself must consist of ASCII characters: an address like <code>jürgen@example.com</code> would need the SMTPUTF8 extension, which <code>SMTP</code> does not support, so <code>Send</code> refuses it with <code>rc=¯1</code>. The domain part does not need a dot, so an internal address like <code>kai@localhost</code> is fine.</p>
 <div class="h_tag">
-<a href="#To" id="To" class="autoheader_anchor">
+<a href="#to" id="to" class="autoheader_anchor">
 <h4 data-id="To">3.2.1. To</h4>
 </a>
 </div>
-<p>Simple ASCII text vector representing an email address.</p>
+<p>A simple text vector holding exactly one email address.</p>
 <div class="h_tag">
-<a href="#CC" id="CC" class="autoheader_anchor">
+<a href="#cc" id="cc" class="autoheader_anchor">
 <h4 data-id="CC">3.2.2. CC</h4>
 </a>
 </div>
-<p>A simple ASCII text vector representing one or more email addresses. Multiple addresses must be separated by commas.</p>
+<p>A simple text vector holding one or more email addresses. Multiple addresses must be separated by commas.</p>
 <div class="h_tag">
-<a href="#BCC" id="BCC" class="autoheader_anchor">
+<a href="#bcc" id="bcc" class="autoheader_anchor">
 <h4 data-id="BCC">3.2.3. BCC</h4>
 </a>
 </div>
-<p>A simple ASCII text vector representing one or more email addresses. Multiple addresses must be separated by commas.</p>
+<p>A simple text vector holding one or more email addresses. Multiple addresses must be separated by commas.</p>
 <div class="h_tag">
-<a href="#From" id="From" class="autoheader_anchor">
+<a href="#from" id="from" class="autoheader_anchor">
 <h4 data-id="From">3.2.4. From</h4>
 </a>
 </div>
-<p>A simple ASCII text vector representing an email address.</p>
+<p>A simple text vector holding an email address. If it is left empty it defaults to <code>Userid</code> of the <code>ConnectionParameters</code> instance. That is a good idea in most cases, because many servers accept only their own addresses as sender, and others are likely to put your mail into the spam folder.</p>
 <div class="h_tag">
-<a href="#Subject" id="Subject" class="autoheader_anchor">
-<h4 data-id="Subject">3.2.5. Subject</h4>
+<a href="#org-1" id="org-1" class="autoheader_anchor">
+<h4 data-id="org-1">Org</h4>
 </a>
 </div>
-<p>Simple UTF-8 text vector</p>
+<p>Optional: the content of the “Organization” header for this email. Overrides <code>ConnectionParameters.Org</code> when not empty.</p>
 <div class="h_tag">
-<a href="#Body" id="Body" class="autoheader_anchor">
-<h4 data-id="Body">3.2.6. Body</h4>
+<a href="#replyto-1" id="replyto-1" class="autoheader_anchor">
+<h4 data-id="replyto-1">ReplyTo</h4>
 </a>
 </div>
-<p>Either a simple UTF-8 text vector or a vector of simple UTF-8 text vectors,</p>
+<p>Optional: the content of the “Reply-To” header for this email. Overrides <code>ConnectionParameters.ReplyTo</code> when not empty.</p>
 <div class="h_tag">
-<a href="#Attachments" id="Attachments" class="autoheader_anchor">
-<h4 data-id="Attachments">3.2.7. Attachments</h4>
+<a href="#subject" id="subject" class="autoheader_anchor">
+<h4 data-id="Subject">3.2.7. Subject</h4>
+</a>
+</div>
+<p>A simple text vector. Any Unicode character is fine: pass ordinary characters, not UTF-8 bytes, which would be encoded twice.</p>
+<div class="h_tag">
+<a href="#body" id="body" class="autoheader_anchor">
+<h4 data-id="Body">3.2.8. Body</h4>
+</a>
+</div>
+<p>Either a simple text vector or a vector of simple text vectors (lines). As with <code>Subject</code>, any Unicode character is fine. The body is sent as UTF-8.</p>
+<p>A body is sent as HTML when its first line that is not empty contains <code>&lt;html</code> or starts with <code>&lt;!DOCTYPE html</code>, ignoring case; otherwise it is sent as plain text.</p>
+<div class="h_tag">
+<a href="#attachments" id="attachments" class="autoheader_anchor">
+<h4 data-id="Attachments">3.2.9. Attachments</h4>
 </a>
 </div>
 <p>Empty or a vector of instances of the <code>Attachment</code> class, added by the <code>AddAttachment</code> method.</p>
+<div class="h_tag">
+<a href="#addattachment" id="addattachment" class="autoheader_anchor">
+<h4 data-id="AddAttachment">3.2.10. AddAttachment</h4>
+</a>
+</div>
+<p>A method that adds an attachment; see “Usage” above for the arguments it accepts.</p>
+<div class="h_tag">
+<a href="#performchecks-1" id="performchecks-1" class="autoheader_anchor">
+<h4 data-id="performchecks-1">PerformChecks</h4>
+</a>
+</div>
+<p>A method that returns an empty vector when <code>To</code>, <code>Subject</code> and <code>Body</code> are set, and a message listing what is missing otherwise.</p>
+<div class="h_tag">
+<a href="#the-connection-class" id="the-connection-class" class="autoheader_anchor">
+<h3 data-id="The-Connection-class">3.3. The “Connection” class</h3>
+</a>
+</div>
+<p>Create an instance with <code>⎕NEW Connection(,⊂connectionParameters)</code>. The constructor checks the parameters and signals an error if something required is missing.</p>
+<div class="h_tag">
+<a href="#send" id="send" class="autoheader_anchor">
+<h4 data-id="Send">3.3.1. Send</h4>
+</a>
+</div>
+<p>Takes an instance of <code>MailParameters</code>, sends the email and returns <code>(rc msg log)</code>; see “The result of <code>Send</code>”. It connects and logs on first if necessary.</p>
+<div class="h_tag">
+<a href="#connect-logon-logoff" id="connect-logon-logoff" class="autoheader_anchor">
+<h4 data-id="Connect-Logon-Logoff">3.3.2. Connect, Logon, Logoff</h4>
+</a>
+</div>
+<p><code>Send</code> calls <code>Connect</code> and <code>Logon</code> when needed, so you rarely need them. <code>Logoff</code> sends <code>QUIT</code> and closes the connection. All three return <code>(rc msg)</code>.</p>
+<div class="h_tag">
+<a href="#ping-reset" id="ping-reset" class="autoheader_anchor">
+<h4 data-id="Ping-Reset">3.3.3. Ping, Reset</h4>
+</a>
+</div>
+<p>Send <code>NOOP</code> and <code>RSET</code> respectively and return <code>(rc msg)</code>.</p>
+<div class="h_tag">
+<a href="#connected" id="connected" class="autoheader_anchor">
+<h4 data-id="Connected">3.3.4. Connected</h4>
+</a>
+</div>
+<p>Returns <code>(flag msg)</code>: whether the connection to the server is up.</p>
+<div class="h_tag">
+<a href="#loggedon" id="loggedon" class="autoheader_anchor">
+<h4 data-id="LoggedOn">3.3.5. LoggedOn</h4>
+</a>
+</div>
+<p>Read-only property: 1 after a successful logon.</p>
+<div class="h_tag">
+<a href="#ehloresponse" id="ehloresponse" class="autoheader_anchor">
+<h4 data-id="EHLOResponse">3.3.6. EHLOResponse</h4>
+</a>
+</div>
+<p>Read-only property: the server's answer to <code>EHLO</code>, listing what the server supports.</p>
+<div class="h_tag">
+<a href="#connectionparms" id="connectionparms" class="autoheader_anchor">
+<h4 data-id="ConnectionParms">3.3.7. ConnectionParms</h4>
+</a>
+</div>
+<p>Read-only property: the instance of <code>ConnectionParameters</code> the connection was created with.</p>
+<div class="h_tag">
+<a href="#congaref" id="congaref" class="autoheader_anchor">
+<h4 data-id="CongaRef">3.3.8. CongaRef</h4>
+</a>
+</div>
+<p>Shared field. <code>SMTP</code> looks for a namespace <code>Conga</code> in the namespace that contains the package and in <code>#</code>, and copies it from the <code>conga</code> workspace if it cannot find it. To use a particular copy of Conga, set <code>CongaRef</code> to the Conga namespace (a reference or its name), or to an initialised Conga instance, before the first connection is made.</p>
+<div class="h_tag">
+<a href="#config" id="config" class="autoheader_anchor">
+<h4 data-id="Config">3.3.9. Config</h4>
+</a>
+</div>
+<p>Returns a matrix with the names and values of the instance's fields and properties.</p>
+<div class="h_tag">
+<a href="#the-attachment-class" id="the-attachment-class" class="autoheader_anchor">
+<h3 data-id="The-Attachment-class">3.4. The “Attachment” class</h3>
+</a>
+</div>
+<p>Usually created for you by <code>MailParameters.AddAttachment</code>.</p>
+<p>Create an instance with <code>⎕NEW Attachment(,⊂filename)</code> or <code>⎕NEW Attachment(filename mimeType)</code>. The file must exist. Without a MIME type it is worked out from the extension; an unknown extension results in <code>application/octet-stream</code>.</p>
+<div class="h_tag">
+<a href="#filename" id="filename" class="autoheader_anchor">
+<h4 data-id="filename">3.4.1. filename</h4>
+</a>
+</div>
+<p>Read-only property: the name of the file.</p>
+<div class="h_tag">
+<a href="#mimetype" id="mimetype" class="autoheader_anchor">
+<h4 data-id="mimeType">3.4.2. mimeType</h4>
+</a>
+</div>
+<p>The MIME type; can be changed.</p>
+<div class="h_tag">
+<a href="#getmimetype-getallmimetypes" id="getmimetype-getallmimetypes" class="autoheader_anchor">
+<h4 data-id="GetMimeType-GetAllMimeTypes">3.4.3. GetMimeType, GetAllMimeTypes</h4>
+</a>
+</div>
+<p>Shared methods: <code>GetMimeType</code> returns the MIME type for an extension, <code>GetAllMimeTypes</code> a matrix with all known extensions and their MIME types.</p>
+<div class="h_tag">
+<a href="#other-functions" id="other-functions" class="autoheader_anchor">
+<h3 data-id="Other-functions">3.5. Other functions</h3>
+</a>
+</div>
+<div class="h_tag">
+<a href="#sendemailexample" id="sendemailexample" class="autoheader_anchor">
+<h4 data-id="SendEmailExample">3.5.1. SendEmailExample</h4>
+</a>
+</div>
+<p>Sends a test email; see “Send a test email” above. The left argument is an instance of <code>ConnectionParameters</code>, the right argument an email address, optionally followed by filenames.</p>
+<div class="h_tag">
+<a href="#version" id="version" class="autoheader_anchor">
+<h4 data-id="Version">3.5.2. Version</h4>
+</a>
+</div>
+<p>Returns the version number of the package as a text vector, or an empty vector when the package was not loaded by Tatin.</p>
+<div class="h_tag">
+<a href="#history" id="history" class="autoheader_anchor">
+<h4 data-id="History">3.5.3. History</h4>
+</a>
+</div>
+<p>Returns the version history.</p>
+<div class="h_tag">
+<a href="#help" id="help" class="autoheader_anchor">
+<h4 data-id="Help">3.5.4. Help</h4>
+</a>
+</div>
+<p>Opens this document.</p>
+
+<script>
+
+// Adds a "Copy" button to every code block & established the event handler
+const copyButtonLabel = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align:text-bottom"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg>` ;
+
+let blocks = document.querySelectorAll("pre");
+
+blocks.forEach((block) => {
+  if (navigator.clipboard) {
+    let button = document.createElement("button");
+
+    button.innerHTML = copyButtonLabel;
+    button.title = "Copies the code block to the clipboard.";
+    block.appendChild(button);
+     
+    button.addEventListener("click", async () => {
+      await copyCode(block, button);
+    });
+  }  
+});  
+
+async function copyCode(block, button) {
+  let code = block.querySelector("code");
+  let text = code.innerText;
+
+  await navigator.clipboard.writeText(text);
+
+  button.innerHTML = `✓`;
+
+  setTimeout(() => {
+    button.innerHTML = copyButtonLabel;
+  }, 700);
+}
+
+</script>
+
 </body>
 </html>

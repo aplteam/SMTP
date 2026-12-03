@@ -45,6 +45,7 @@
      :EndIf
      path←C.HOME,'/',C.CIDER.distributionFolder
      M.RecreateFolder path
+     M.ConvertMarkdownToHtml5 C.HOME C.HOME
      {}⎕SE.Tatin.CreateAPIfromCFG ##.SMTP cfg
      parms←⎕SE.Tatin.CreateBuildParms C.HOME
      parms.targetPath←C.CIDER.distributionFolder

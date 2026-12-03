@@ -9,7 +9,7 @@
 
 `SMTP` sends emails from APL code through an SMTP server of your choice: plain text or HTML, with or without attachments, with any Unicode characters in subject and body.
 
-You need an account with an SMTP server (also called a mail submission server) to send email. `SMTP` does not come with one: the shared Gmail account that earlier versions used for `SendEmailExample` and the test cases no longer exists.
+You need an account with an SMTP server (also called a mail submission server) to send email. `SMTP` does not come with one: the shared Gmail account that earlier versions used for `SendEmailExample` and the test cases no longer exists. Such an approach won't work for long because Google will sooner or later mark it as a source of spam emails and deactivate it.
 
 ## User Guide
 
@@ -18,10 +18,10 @@ You need an account with an SMTP server (also called a mail submission server) t
 You need:
 
 * The host name of an SMTP server, for example `smtp.gmail.com`. That is a host name, not a URL.
-* A user ID and a password for that server, unless it is a relay that does not ask for them. Many providers do not accept your normal password here but ask you to create an "app password" for it.
-* A server that offers TLS from the first byte (usually on port 465), STARTTLS (usually on port 587), or, in a network you trust, an unencrypted connection (usually on port 25).
+* A user ID and a password for that server, unless it is a relay that does not ask for them. Many providers do not accept your normal password here but ask you to create an "app password" or "API key" for it.
+* A server that offers TLS from the first byte (usually on port 465), STARTTLS (usually on port 587), or, in a network you trust, an unencrypted connection (usually on port 25). Since version 4.0 STARTTLS is supported.
 
-The package runs on Windows and Linux.
+The package runs on Windows, Linux and, sine 4.0, Mac os.
 
 ### Where to get credentials
 
@@ -31,7 +31,7 @@ Services made for sending email from applications, Postmark for example, usually
 
 Postmark rebuilds every email it receives. Among other things it replaces the Message-ID, and an HTML file attached to a plain-text email may be shown as the body of the email.
 
-Whatever account you use: **do not put its password into a file that is under version control**, and do not hard-code it into code you distribute. Anybody who finds it can send email in your name, and the provider is likely to block the account.
+Whatever account you use: **do not put its password into a file that is under version control**, and do not hard-code it into code you distribute. Anybody who finds it can send email in your name, and the provider is likely to block the account when the account is misused..
 
 ### Send a test email
 
@@ -340,3 +340,4 @@ Returns the version history.
 #### Help
 
 Opens this document.
+
