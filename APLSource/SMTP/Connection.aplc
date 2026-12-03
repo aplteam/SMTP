@@ -264,11 +264,16 @@
 
     ∇ (rc msg)←Logoff
       :Access public
-    ⍝ Log out from an SMTP mail server
-      :If 0=⊃(rc msg)←Do'QUIT'
-          rc←⊃LDRC.Close Clt
-      :EndIf
-      _loggedOn←0
+     ⍝ Ends the session with QUIT. The server closes the connection after its 221 reply (RFC 5321, 4.1.1.10),
+     ⍝ so the Conga client may already have gone by the time we read the reply or close it: that is not an error.
+       (rc msg)←0 ''
+       :If ⊃Connected
+           (rc msg)←Do'QUIT'
+           :If '555'≡3↑msg                ⍝ Closed, timed out or gone (1010): the session is over anyway
+              (rc msg)←0 '221 Connection closed by the server'
+           :EndIf
+       :EndIf
+       ForgetConnection                   ⍝ Closes the client if it still exists, ignores the result, clears _clt
     ∇
 
     ∇ (rc msg)←Ping
